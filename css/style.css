@@ -992,6 +992,37 @@ a.sponsor:hover { border-color: var(--ember); box-shadow: var(--shadow-2); }
 @media (max-width: 560px) {
   .data-table.speaker-table th, .data-table.speaker-table td { padding-inline: 0.9rem; }
 }
+/* Participants on phones: a little smaller, so the three columns fit
+   (long words such as "Thiruvananthapuram" may break with a hyphen) */
+@media (max-width: 600px) {
+  #participants-table:not(:has(.row--tba:not([hidden]))) :is(th, td) { padding-right: 0.6rem; }
+  #participants-table:not(:has(.row--tba:not([hidden]))) thead th { letter-spacing: 0.06em; }
+  #participants-table:not(:has(.row--tba:not([hidden]))) tbody :is(th, td) { font-size: 0.9rem; }
+  #participants-table:not(:has(.row--tba:not([hidden]))) tbody td:nth-child(2) { hyphens: auto; overflow-wrap: anywhere; }
+}
+/* Speakers by type of talk: one section per type, and a third column
+   for the talk title. On phones each speaker becomes a short block. */
+.speaker-groups .reg-section { max-width: 60rem; }
+.speaker-groups .reg-section + .reg-section { margin-top: clamp(2.5rem, 5vw, 3.75rem); }
+.speaker-groups .reg-section__head { padding-bottom: 0; margin-bottom: var(--sp-3); border-bottom: 0; }
+/* the group headings: a step above the names in the list, well below the page title */
+.speaker-groups .reg-section__head h2 { font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.55rem); font-weight: 500; letter-spacing: 0.005em; }
+.speaker-table--talks th:first-child { width: 31%; }
+.speaker-table--talks td:nth-child(2) { width: 33%; }
+.speaker-table--talks .speaker-table__title { color: var(--ink-hi); }
+.speaker-table .tba { color: var(--ink-low); background: transparent; border-color: var(--rule-control); }
+@media (max-width: 600px) {
+  .speaker-table--talks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .speaker-table--talks, .speaker-table--talks tbody, .speaker-table--talks tr { display: block; }
+  .speaker-table--talks tbody tr { padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--rule); }
+  .speaker-table--talks tbody tr:last-child { border-bottom: 0; }
+  .data-table.speaker-table--talks tbody th, .data-table.speaker-table--talks tbody td { display: block; width: auto; padding: 0; border: 0; line-height: 1.45; }
+  .data-table.speaker-table--talks tbody td { margin-top: 0.15rem; }
+  .data-table.speaker-table--talks tbody td + td { margin-top: 0.35rem; }
+  .speaker-table--talks .speaker-table__title::before {
+    content: "Talk title: "; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-low);
+  }
+}
 .list-tools {
   display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3) var(--sp-4);
   margin-bottom: var(--sp-4);
@@ -1078,6 +1109,67 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
 .slot--break .slot__title, .slot--social .slot__title { font-style: italic; color: var(--ink-mid); }
 .slot--break { background: linear-gradient(90deg, transparent, rgba(242, 238, 228, 0.7), transparent); }
 .slot--review .slot__title { font-weight: 500; }
+
+/* Timetable colours (Schedule page)
+   Every real row has a kind class (slot--review, slot--talk …) and is
+   drawn as a softly tinted card with a coloured bar on its left. The
+   "Sessions to be announced" row has no kind class and keeps the plain
+   look above. --slot-bg is the tint, --slot-bar the bar and the symbol.
+   The same classes, written key--…, colour the key under the page title. */
+.slot--review, .key--review   { --slot-bg: #f7e9df; --slot-bar: #a8421a; }   /* review talk: light orange */
+.slot--faculty, .key--faculty { --slot-bg: #e0efe9; --slot-bar: #0b6d66; }   /* faculty talk: light teal */
+.slot--short, .key--short     { --slot-bg: #e8eaf8; --slot-bar: #4b5d91; }   /* postdoc / PhD talk: light blue */
+.slot--summary, .key--summary { --slot-bg: #f1e7f0; --slot-bar: #7b4a7f; }   /* summary talk: light plum */
+.slot--break, .key--break     { --slot-bg: #efebe2; --slot-bar: #b1a58c; }   /* tea break: sand */
+.slot--lunch, .key--lunch     { --slot-bg: #f6ecd2; --slot-bar: #a77d22; }   /* lunch: wheat */
+
+.timetable > .slot[class*="slot--"] {
+  margin-top: 0.4rem; padding: 0.55rem 1.1rem 0.55rem 1rem;   /* rows get their height from their length (below) */
+  background: var(--slot-bg, var(--card));
+  border-bottom: 0; border-left: 3px solid var(--slot-bar, var(--rule-strong));
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.timetable > .slot[class*="slot--"]:first-child,
+.timetable > [hidden] + .slot[class*="slot--"] { margin-top: 0.9rem; }
+.timetable > .slot[class*="slot--"] > * { margin: 0; }
+.timetable > .slot[class*="slot--"] :is(.slot__time, .slot__kind, .slot__title) { line-height: 1.3; }
+.timetable > .slot[class*="slot--"] .slot__kind { color: var(--ink-mid); }
+.timetable > .slot[class*="slot--"] .slot__kind span { color: var(--slot-bar, var(--ember)); }
+.timetable > .slot--break[class*="slot--"] { background: var(--slot-bg); }   /* replaces the faded band above */
+.timetable > .slot--break .slot__title { font-style: italic; color: var(--ink); }
+.timetable > .slot--review .slot__title { font-weight: 500; }
+@media (min-width: 760px) {
+  .timetable > .slot[class*="slot--"] { grid-template-columns: calc(8.5rem - 1rem) 8rem minmax(0, 1fr); }
+}
+@media (max-width: 759.98px) {   /* phones: time and type on one line, the name below, compact */
+  .timetable > .slot[class*="slot--"] { grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--sp-3); align-items: center; align-content: start; padding: 0.4rem 0.85rem; }
+  .timetable > .slot[class*="slot--"] > div { grid-column: 1 / -1; }
+  .timetable > .slot[class*="slot--"] .slot__time { font-size: 0.8rem; line-height: 1.35; }
+  .timetable > .slot[class*="slot--"] .slot__kind { font-size: 0.66rem; line-height: 1.35; }
+  .timetable > .slot[class*="slot--"] .slot__title { font-size: 1.02rem; line-height: 1.3; }
+  .timetable > .slot[class*="slot--"] .slot__who { margin-top: 0; font-size: 0.86rem; }
+}
+
+/* Row height: in proportion to the length of the slot. js/main.js
+   (section 10) writes the length in minutes on each row as --minutes,
+   from its time; a row without an end time counts as 30 minutes.
+   --per-minute is the height of one minute, the gap between rows
+   included (taller on phones, where a row has two lines). */
+.timetable { --per-minute: 0.21rem; }
+.timetable > .slot[class*="slot--"] { min-height: max(0px, calc(var(--minutes, 0) * var(--per-minute) - 0.4rem)); }
+@media (max-width: 759.98px) { .timetable { --per-minute: 0.25rem; } }
+
+/* The colour key under the page title */
+.legend--key { gap: var(--sp-2); }
+.legend--key li {
+  padding: 0.25rem 0.7rem 0.25rem 0.6rem; color: var(--ink);
+  background: var(--slot-bg, var(--card)); border-left: 3px solid var(--slot-bar, var(--rule-strong));
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.legend--key li span { color: var(--slot-bar, var(--ember)); }
+
+/* "Talk titles are on the Speakers page" under the page title */
+.schedule-note { width: fit-content; max-width: 100%; }
 
 /* Resource links (slides, video) — used in the timetable and in Talk Materials */
 .res-link {

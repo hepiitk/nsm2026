@@ -56,7 +56,7 @@
     <div class="wrap">
       <p class="eyebrow">NSM 2026 · <b>Participants</b></p>
       <h1><em>Participants</em></h1>
-      <p class="lead">Everyone taking part in the National Strings Meeting 2026. The list will be published here on 25 November 2026. </p>
+      <p class="lead">Everyone taking part in the National Strings Meeting 2026, with their affiliation and designation. Speakers are listed on the <a href="speakers.html">Speakers</a> page.</p>
     </div>
   </header>
 
@@ -64,21 +64,21 @@
   <!-- ===================================================================
        PARTICIPANTS
        One <tr> per person: the name in <th scope="row">, then the
-       institution and the position (Faculty, Postdoc or Student) in <td>.
-       The order on the page is the order here; visitors can re-sort it by
-       clicking the arrow next to Name, Institution or Position (click
+       affiliation and the designation (Faculty, Postdoc, PhD Scholar …) in <td>.
+       The order on the page is the order here (alphabetical by first name);
+       visitors can re-sort it by clicking the arrow next to Name,
+       Affiliation or Designation (click
        again to reverse). data-sort on each heading switches its arrow on.
 
        ▸ EASIEST FOR A LONG LIST: open the visual editor (edit.html), go to
          this page and choose  Page → Fill a table from a spreadsheet…
          Copy the rows from Excel or Google Sheets (for example the
          responses of the registration form) and paste them. Choose which
-         column holds the name and which the institution; the "TBA" row
-         is removed by itself.
-       ▸ BY HAND: copy this TEMPLATE inside <tbody>:
-         <tr><th scope="row">Firstname Surname</th><td>Institute</td><td>Postdoc</td></tr>
-         and delete the "TBA" row when the first real name is added.
-       ▸ POSITION: write Faculty, Postdoc or Student. Other words work too
+         column holds the name, the affiliation and the designation.
+       ▸ BY HAND: copy this TEMPLATE inside <tbody>, at its place in the
+         alphabet (a missing affiliation is written —):
+         <tr><th scope="row">Firstname Surname</th><td>Affiliation</td><td>PhD Scholar</td></tr>
+       ▸ DESIGNATION: write Faculty, Postdoc or PhD Scholar. Other words work too
          ("PhD student", "Assistant Professor"): data-rank on the <table>
          lists which words belong to which group, and in which order the
          groups are sorted and counted.
@@ -95,51 +95,206 @@
       <div class="list-tools" data-list-tools="participants-table">
         <div class="list-tools__field list-tools__field--search">
           <label class="list-tools__label" for="participants-search">Find a participant</label>
-          <input class="list-tools__input" id="participants-search" type="search" placeholder="Name, institution or position" autocomplete="off" data-filter-for="participants-table">
+          <input class="list-tools__input" id="participants-search" type="search" placeholder="Name, affiliation or designation" autocomplete="off" data-filter-for="participants-table">
         </div>
         <p class="list-tools__count" role="status" data-count-for="participants-table"></p>
       </div>
 
-      <p class="tba-note list-tools__note" data-preview-only hidden>Example names, only for trying the search and the sorting arrows. Visitors do not see them.</p>
       <div class="data-table-wrap">
-        <table class="data-table data-table--list" id="participants-table" data-count-label="participant" data-rank-column="2" data-rank="faculty professor lecturer scientist | postdoc post-doc postdoctoral | student phd ph.d scholar">
+        <table class="data-table data-table--list" id="participants-table" data-count-label="participant" data-rank-column="2" data-rank="faculty professor lecturer scientist emeritus | postdoc post-doc postdoctoral completed fare | student phd ph.d scholar undergraduate master junior">
           <caption class="visually-hidden">Participants of the National Strings Meeting 2026</caption>
           <thead>
-            <tr><th scope="col" data-sort="0">Name</th><th scope="col" data-sort="1:group">Institution</th><th scope="col" data-sort="2:rank">Position</th></tr>
+            <tr><th scope="col" data-sort="0">Name</th><th scope="col" data-sort="1:group">Affiliation</th><th scope="col" data-sort="2:rank">Designation</th></tr>
           </thead>
           <tbody>
-            <tr class="row--tba" data-hide-in-preview><th scope="row"><span class="tba">Name TBA</span></th><td>Institution to be announced</td><td>—</td></tr>
-
-            <!-- EXAMPLES (made-up names, for trying the search and the sorting arrows).
-                 Visitors never see them: open participants.html?preview to show them.
-                 Delete these rows once the real list is in (the editor's
-                 "Fill a table from a spreadsheet" with "Replace" removes them too). -->
-            <tr data-preview-only hidden><th scope="row">Aarav Mehta</th><td>IIT Kanpur</td><td>PhD student</td></tr>
-            <tr data-preview-only hidden><th scope="row">Ishita Kulkarni</th><td>IISc Bangalore</td><td>Postdoc</td></tr>
-            <tr data-preview-only hidden><th scope="row">Kabir Sethi</th><td>TIFR Mumbai</td><td>Faculty</td></tr>
-            <tr data-preview-only hidden><th scope="row">Meenal Joshi</th><td>IIT, Kanpur</td><td>Postdoctoral fellow</td></tr>
-            <tr data-preview-only hidden><th scope="row">Rohan Pillai</th><td>ICTS Bengaluru</td><td>PhD student</td></tr>
-            <tr data-preview-only hidden><th scope="row">Tanvi Deshpande</th><td>IMSc Chennai</td><td>Research scholar</td></tr>
-            <tr data-preview-only hidden><th scope="row">Vikram Nair</th><td>HRI Prayagraj</td><td>Assistant Professor</td></tr>
-            <tr data-preview-only hidden><th scope="row">Ananya Bose</th><td>IISER Pune</td><td>Student</td></tr>
-            <tr data-preview-only hidden><th scope="row">Devansh Iyer</th><td>iit kanpur</td><td>Faculty</td></tr>
-            <tr data-preview-only hidden><th scope="row">Pooja Raghavan</th><td>IIT Bombay</td><td>Postdoc</td></tr>
-            <tr data-preview-only hidden><th scope="row">Nikhil Malhotra</th><td>IIT Madras</td><td>PhD student</td></tr>
-            <tr data-preview-only hidden><th scope="row">Sana Qureshi</th><td>University of Delhi</td><td>Research scholar</td></tr>
-            <tr data-preview-only hidden><th scope="row">Harsh Vardhan Singh</th><td>NISER Bhubaneswar</td><td>Postdoc</td></tr>
-            <tr data-preview-only hidden><th scope="row">Ritika Chawla</th><td>Chennai Mathematical Institute</td><td>Faculty</td></tr>
-            <tr data-preview-only hidden><th scope="row">Aditya Menon</th><td>SINP Kolkata</td><td>Scientist</td></tr>
-            <tr data-preview-only hidden><th scope="row">Neha Saxena</th><td>IOP Bhubaneswar</td><td>Postdoctoral fellow</td></tr>
-            <tr data-preview-only hidden><th scope="row">Zubin Kapoor</th><td>TIFR Mumbai</td><td>PhD student</td></tr>
-            <tr data-preview-only hidden><th scope="row">Lavanya Srinivasan</th><td>IISc Bangalore</td><td>Faculty</td></tr>
-            <tr data-preview-only hidden><th scope="row">Farhan Ali</th><td>IIT Kanpur</td><td>Student</td></tr>
-            <tr data-preview-only hidden><th scope="row">Gauri Patwardhan</th><td>ICTS Bengaluru</td><td>Postdoc</td></tr>
-            <tr data-preview-only hidden><th scope="row">Yash Agarwal</th><td>HRI Prayagraj</td><td>PhD student</td></tr>
-            <tr data-preview-only hidden><th scope="row">Esha Banerjee</th><td>IISER Pune</td><td>Assistant Professor</td></tr>
-            <tr data-preview-only hidden><th scope="row">Omkar Shinde</th><td>IIT Bombay</td><td>Research scholar</td></tr>
-            <tr data-preview-only hidden><th scope="row">Bhavya Reddy</th><td>IMSc Chennai</td><td>Postdoc</td></tr>
-            <tr data-preview-only hidden><th scope="row">Chirag Thakur</th><td>IIT Kanpur</td><td>Professor</td></tr>
-            <tr data-preview-only hidden><th scope="row">Mira Fernandes</th><td>University of Delhi</td><td>Student</td></tr>
+            <!-- The participant list of 25 November 2026: the accommodation sheet plus the IIT Kanpur members -->
+            <tr><th scope="row">Aaghaz Mahajan</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Abhijit Gadde</th><td>TIFR Mumbai</td><td>Faculty</td></tr>
+            <tr><th scope="row">Abhik Bhattacharjee</th><td>HRI Prayagraj</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Abhinav Yadav</th><td>ICTS Bengaluru</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Adarsh Sudhakar</th><td>HRI Prayagraj</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Adil Imam</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Aditya Bhargav</th><td>CMI Chennai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Aditya Hebbar</th><td>TIFR Mumbai</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Aditya Sharma</th><td>IIT Kharagpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Akashdeep Roy</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Akhila S.</th><td>IIT Madras</td><td>Completed PhD</td></tr>
+            <tr><th scope="row">Akshay Kumar</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Aleena Grace Tojan</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Alok Laddha</th><td>CMI Chennai</td><td>Faculty</td></tr>
+            <tr><th scope="row">Amit Suthar</th><td>TIFR Mumbai</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Anirban Ganguly</th><td>CMI Chennai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Anirban Roy Chowdhury</th><td>S. N. Bose National Centre for Basic Sciences</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Anirudhda Shinde</th><td>IIT (ISM) Dhanbad</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Ankur Dey</th><td>IIT Kanpur</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Apoorva Asthana</th><td>IISc Bengaluru</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Apratim Kaviraj</th><td>IIT Kanpur</td><td>Faculty</td></tr>
+            <tr><th scope="row">Arhum Ansari</th><td>IIT Kanpur</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Arindam Mal</th><td>BITS Pilani</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Aritra Banerjee</th><td>BITS Pilani</td><td>Faculty</td></tr>
+            <tr><th scope="row">Arjun Bagchi</th><td>IIT Kanpur</td><td>Faculty</td></tr>
+            <tr><th scope="row">Arkachur Bhattacharya</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Arkapal Mondal</th><td>IIT Delhi</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Arnab Kundu</th><td>SINP Kolkata</td><td>Faculty</td></tr>
+            <tr><th scope="row">Arnab Priya Saha</th><td>IISc Bengaluru</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Arnav Advant</th><td>IIT Bombay</td><td>Undergraduate Student</td></tr>
+            <tr><th scope="row">Arpit Das</th><td>S. N. Bose National Centre for Basic Sciences</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Arundhati Goldar</th><td>IIT Mandi</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Ashish Kurdekar</th><td>IIT Indore</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Ashish Shukla</th><td>SINP Kolkata</td><td>Faculty</td></tr>
+            <tr><th scope="row">Ashoke Sen</th><td>ICTS Bengaluru</td><td>Faculty</td></tr>
+            <tr><th scope="row">Astha Kakkar</th><td>IIT Kanpur</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Astha Tiwari</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Aswini Bala</th><td>IISER Pune</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Avik Chakraborty</th><td>IIT Indore</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Avi Wadhwa</th><td>ICTS Bengaluru</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Ayush Tilloo</th><td>IIT Indore</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Babli Khatun</th><td>ICTS Bengaluru</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Baishali Roy</th><td>IIT Kanpur</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Bhim Sen</th><td>IIT Indore</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Bindusar Sahoo</th><td>IISER Thiruvananthapuram</td><td>Faculty</td></tr>
+            <tr><th scope="row">Biswajit Bhowmick</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Biswajit Sahoo</th><td>IACS Kolkata</td><td>Faculty</td></tr>
+            <tr><th scope="row">Bobby Ezhuthachan</th><td>Ramakrishna Mission Vivekananda Educational and Research Institute</td><td>Faculty</td></tr>
+            <tr><th scope="row">Chintan Patel</th><td>Princeton University</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Debaiudh Das</th><td>Bose Institute, Kolkata</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Debajyoti Sarkar</th><td>IIT Indore</td><td>Faculty</td></tr>
+            <tr><th scope="row">Debanjan Karan</th><td>ICTS Bengaluru</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Debapriyo Chowdhury</th><td>IISc Bengaluru</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Debashis Ghoshal</th><td>Jawaharlal Nehru University, New Delhi</td><td>Faculty</td></tr>
+            <tr><th scope="row">Debjoy Pujary</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Deepak Kumar Sharma</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Deepan Betal</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Deep Mazumdar</th><td>IISER Pune</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Dhruva K. S.</th><td>TIFR Mumbai</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Diptarka Das</th><td>IIT Kanpur</td><td>Faculty</td></tr>
+            <tr><th scope="row">Dipyendu Dhar</th><td>S. N. Bose National Centre for Basic Sciences</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Ebin Paul</th><td>IMSc Chennai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Harsh</th><td>CMI Chennai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Harsh Anand</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Indranil Dey</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Jagannath Santara</th><td>IIT Gandhinagar</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Jatin Narde</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Jayashish Das</th><td>SINP Kolkata</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Jaydeep Kumar Basak</th><td>Gwangju Institute of Science and Technology</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Jitesh Kumar Singh</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Jnan Maharana</th><td>IOP Bhubaneswar</td><td>Faculty (Emeritus)</td></tr>
+            <tr><th scope="row">Jyotirmoy Bhattacharya</th><td>IIT Kharagpur</td><td>Faculty</td></tr>
+            <tr><th scope="row">Kanhu Kishore Nanda</th><td>CMI Chennai</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Kaushik Kangsabanik</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Kaustubh Singhi</th><td>ICTS Bengaluru</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">K. Narayan</th><td>CMI Chennai</td><td>Faculty</td></tr>
+            <tr><th scope="row">Komal Bansal</th><td>Banaras Hindu University</td><td>Junior Research Fellow</td></tr>
+            <tr><th scope="row">Koushik Ray</th><td>IACS Kolkata</td><td>Faculty</td></tr>
+            <tr><th scope="row">Koustubh Guha</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Lakshita Bageja</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Lingaraj Rout</th><td>IIT Delhi</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Manas Kumar Sinha</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Manirujjaman Chowdhury</th><td>IIT Ropar</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Md Abhishek</th><td>S. N. Bose National Centre for Basic Sciences</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Mohd Aariyan Khan</th><td>IIT Roorkee</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Mritunjay Verma</th><td>IIT Indore</td><td>Faculty</td></tr>
+            <tr><th scope="row">Nabamita Banerjee</th><td>IISER Bhopal</td><td>Faculty</td></tr>
+            <tr><th scope="row">Nachiketh M.</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Narendra Kumar</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Nemai Chandra Sarkar</th><td>SINP Kolkata</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Nibedita Padhi</th><td>IIT Kharagpur</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Nihit Agarwal</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Nilay Kundu</th><td>IIT Kanpur</td><td>Faculty</td></tr>
+            <tr><th scope="row">Nirmal Ghorai</th><td>IMSc Chennai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Nirmalya Kajuri</th><td>IIT Mandi</td><td>Faculty</td></tr>
+            <tr><th scope="row">Nitin Verma</th><td>IIT Delhi</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Omkar Vinayak Nippanikar</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Pabitra Ray</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Paramesh Mahapatra</th><td>IIT Roorkee</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Parashar Chatterjee</th><td>NISER Bhubaneswar</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Parijat Dey</th><td>S. N. Bose National Centre for Basic Sciences</td><td>Faculty</td></tr>
+            <tr><th scope="row">Parthajit Biswas</th><td>NIT Puducherry</td><td>Faculty</td></tr>
+            <tr><th scope="row">P. B. Vanlalzarliana</th><td>Mizoram University</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Prachiti Prasad Athalye</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Pradipta Sankar Pathak</th><td>IISc Bengaluru</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Pramod Kumar Shukla</th><td>Bose Institute, Kolkata</td><td>Faculty</td></tr>
+            <tr><th scope="row">Pratik Das</th><td>IIT Indore</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Pratik Rath</th><td>IIT Bombay</td><td>Faculty</td></tr>
+            <tr><th scope="row">Prince Kumar</th><td>IISER Thiruvananthapuram</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Prithvi Narayan P.</th><td>IIT Palakkad</td><td>Faculty</td></tr>
+            <tr><th scope="row">Priyadarshini Pandit</th><td>TIFR Mumbai</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Pronoy Chakraborty</th><td>IIT Ropar</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Pushkar Soni</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Rahul Metya</th><td>ICTS Bengaluru</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Rahul Shaw</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Rajesh Gopakumar</th><td>ICTS Bengaluru</td><td>Faculty</td></tr>
+            <tr><th scope="row">Raju Mandal</th><td>IACS Kolkata</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Ramesh Chandra</th><td>ICTS Bengaluru</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Rayirth Bhat</th><td>IISc Bengaluru</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Reetik Jangir</th><td>BITS Pilani</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Rhitaparna Pal</th><td>IIT Mandi</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Rishav Saha</th><td>IIT Delhi</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">R. Loganayagam</th><td>ICTS Bengaluru</td><td>Faculty</td></tr>
+            <tr><th scope="row">Rohit Reghupathy</th><td>TIFR Mumbai</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Roji Pius</th><td>IMSc Chennai</td><td>Faculty</td></tr>
+            <tr><th scope="row">Ronak Soni</th><td>CMI Chennai</td><td>Faculty</td></tr>
+            <tr><th scope="row">Rudranil Basu</th><td>BITS Pilani, Goa Campus</td><td>Faculty</td></tr>
+            <tr><th scope="row">Rushikesh Suresh Suroshe</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Sachin Chauhan</th><td>IMSc Chennai</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Sachin Grover</th><td>IIT Kanpur</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Sachin Kala</th><td>NISER Bhubaneswar</td><td>Integrated PhD Scholar</td></tr>
+            <tr><th scope="row">Sagar J. C.</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Sagnik Misra</th><td>NISER Bhubaneswar</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Saikat Adhikari</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Saikat Bera</th><td>ICTS Bengaluru</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Saikat Biswas</th><td>IIT Kanpur</td><td>FARE Fellow</td></tr>
+            <tr><th scope="row">Saikat Mondal</th><td>CMI Chennai</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Sai Mukund Metta</th><td>TIFR Mumbai</td><td>Visiting Master's Student</td></tr>
+            <tr><th scope="row">Sandipan Rakshit</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Sanhita Parihar</th><td>IIT Hyderabad</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Santanu Mandal</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Saptarshi Dutta</th><td>ISI Kolkata</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Sarthak Parikh</th><td>IIT Delhi</td><td>Faculty</td></tr>
+            <tr><th scope="row">Saswata Chatterjee</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Shamik Banerjee</th><td>NISER Bhubaneswar</td><td>Faculty</td></tr>
+            <tr><th scope="row">Shankhadeep Chakrabortty</th><td>IIT Ropar</td><td>Faculty</td></tr>
+            <tr><th scope="row">Shanmugapriya Prakasam</th><td>ICTS Bengaluru</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Sharang Rajesh Iyer</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Shibam Das</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Shiraz Minwalla</th><td>TIFR Mumbai</td><td>Faculty</td></tr>
+            <tr><th scope="row">Shivam Sharma</th><td>IMSc Chennai</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Shivam Singh Kushwah</th><td>IIT Roorkee</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Shivansh Tomar</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Shubham Rajesh Kumar Das</th><td>IMSc Chennai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Shubhashis Mallik</th><td>IISc Bengaluru</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Siddharth Prabhu</th><td>CMI Chennai</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Sitender Kashyap</th><td>Institute of Physics, Czech Academy of Sciences</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Snehasis Das</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Somnath Porey</th><td>CMI Chennai</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Sonal</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Soumava Kundu</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Soumen Pari</th><td>SINP Kolkata</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Sourav Karmakar</th><td>NISER Bhubaneswar</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Sourav Maji</th><td>HRI Prayagraj</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Sourav Singha</th><td>IIT Kharagpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Sourish Banerjee</th><td>IIT Ropar</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Sridip Pal</th><td>TIFR Mumbai</td><td>Faculty</td></tr>
+            <tr><th scope="row">Subhadeep Rakshit</th><td>Sikkim University</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Subhodip Bandyopadhyay</th><td>NISER Bhubaneswar</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Subramanya Hegde</th><td>University of Hyderabad</td><td>Faculty</td></tr>
+            <tr><th scope="row">Sucheta Majumdar</th><td>Christ University, Bengaluru</td><td>Faculty</td></tr>
+            <tr><th scope="row">Suddhasattwa Brahma</th><td>ISI Kolkata</td><td>Faculty</td></tr>
+            <tr><th scope="row">Suman Guchait</th><td>NISER Bhubaneswar</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Suman Kundu</th><td>IIT Palakkad</td><td>Faculty</td></tr>
+            <tr><th scope="row">Sunil Mukhi</th><td>Nayanta University</td><td>Faculty (Emeritus)</td></tr>
+            <tr><th scope="row">Suresh Govindarajan</th><td>IIT Madras</td><td>Faculty</td></tr>
+            <tr><th scope="row">Suvankar Dutta</th><td>IISER Bhopal</td><td>Faculty</td></tr>
+            <tr><th scope="row">Tanmoy Sengupta</th><td>CMI Chennai</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Tarun Yadav</th><td>IIT Kanpur</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Uddipan Pal</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Umang Rawat</th><td>IISER Bhopal</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Vaibhav</th><td>IISc Bengaluru</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Vibhor Singh</th><td>IISER Pune</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Vijay Vishvanathan Nenmeli</th><td>University of Edinburgh</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Vineeth Krishna Talasila</th><td>University of Michigan</td><td>Postdoc</td></tr>
+            <tr><th scope="row">Vivek Singh</th><td>TIFR Mumbai</td><td>PhD Scholar</td></tr>
+            <tr><th scope="row">Waheed Ahmad Dar</th><td>NIT Srinagar</td><td>PhD Scholar</td></tr>
           </tbody>
         </table>
       </div>

@@ -66,7 +66,14 @@ To **delete** a file on GitHub, open it, then use the **⋯** menu → **Delete 
 
 ### C. Preview before publishing
 
-Double-click `index.html`: everything works offline. To see the example entries hidden from visitors (sample timetable rows and Talk Materials), add `?preview` to the address, for example `schedule.html?preview`. A banner at the bottom confirms preview mode.
+Double-click `index.html`: everything works offline.
+
+**Preview mode.** An update can be put on the site before it is public. In the HTML, the new content is marked `data-preview-only hidden` (visitors do not see it) and the old content it replaces is marked `data-hide-in-preview`. Add `?preview` to a page's address (for example <https://hepiitk.github.io/nsm2026/schedule.html?preview>) to see the page with the update; a banner at the bottom confirms preview mode. (Nothing is in preview at the moment: the update of 25–26 November 2026 is published.)
+
+**Making a preview update public:**
+
+1. Quick: in `js/main.js`, change `var PREVIEW_IS_LIVE = false;` to `true` and upload `js/main.js`. Every visitor then sees the updates on all pages.
+2. Before preparing the next update in preview, make the change permanent. In VS Code, **Edit → Replace in Files**, files to include `*.html`: replace ` data-hide-in-preview` (with the space before it) with ` hidden`, then replace ` data-preview-only hidden` with nothing. Set `PREVIEW_IS_LIVE` back to `false`, check the pages once, and upload the changed files. (The old content stays in the files, hidden; it can be deleted at leisure.)
 
 For a check that behaves exactly like GitHub Pages, run a small local server in the folder and open <http://localhost:8000>:
 
@@ -185,32 +192,34 @@ A click on the address opens the e-mail program; a small "Copy" button added aft
 
 ### 4.6 Speakers
 
-`speakers.html` → `SPEAKERS`: a table of the confirmed speakers, one `<tr>` per person with the name and the affiliation, in alphabetical order by first name. Copy the template in the comment to add a speaker at their place in the alphabet, and write each institute the same way every time (for example IIT Kharagpur, IISER Bhopal, TIFR). The "Please note: this list is not final yet" line above the table can be deleted once the list is final.
+`speakers.html` → `SPEAKERS BY TYPE OF TALK`: four groups, Review talks, Faculty talks, Postdoctoral and PhD student talks, and Summary talk, each a table with one `<tr>` per speaker (name, affiliation, talk title), in alphabetical order by first name. Copy the template in the comment to add a speaker at their place in the alphabet, and write each institute the same way every time (for example IIT Kharagpur, IISER Bhopal, TIFR Mumbai). To add a talk title, replace `<span class="tba">TBA</span>` with the title.
 
 ### 4.7 Participants
 
 `participants.html` → `PARTICIPANTS`: a table with one row per person:
 
 ```html
-<tr><th scope="row">Name</th><td>Institution</td><td>Postdoc</td></tr>
+<tr><th scope="row">Name</th><td>Affiliation</td><td>Postdoc</td></tr>
 ```
 
 For a long list use the editor: **Page → Fill a table from a spreadsheet**. It puts the name, institution and position columns of the spreadsheet in the right places by itself.
 
-- **Position:** write Faculty, Postdoc or Student. Longer words work too ("PhD student", "Assistant Professor", "Postdoctoral fellow"): the `data-rank` attribute of the `<table>` lists which words belong to which group.
+- **Designation:** write Faculty, Postdoc or PhD Scholar. Longer words work too ("PhD student", "Assistant Professor", "Postdoctoral fellow"): the `data-rank` attribute of the `<table>` lists which words belong to which group.
 - **Search and count:** above the table, a search box (name, institution or position) and a count such as "42 participants · 10 faculty · 12 postdocs · 20 students".
-- **Sorting:** visitors click the arrow next to **Name** (by first name), **Institution** (everyone from the same institution together, then names alphabetically; "IIT Kanpur", "IIT, Kanpur" and "iit kanpur" count as one) or **Position** (faculty, postdocs, students). A second click reverses the order. A line separates the groups. The arrows come from `data-sort` on each `<th>` heading; until a visitor clicks, the order is the order in the file.
-- **Trying it out:** 26 made-up example rows are in the file, visible only with `?preview` (<https://hepiitk.github.io/nsm2026/participants.html?preview>). Delete them once the real list is in.
+- **Sorting:** visitors click the arrow next to **Name** (by first name), **Affiliation** (everyone from the same institution together, then names alphabetically; "IIT Kanpur", "IIT, Kanpur" and "iit kanpur" count as one) or **Designation** (faculty, postdocs, students). A second click reverses the order. A line separates the groups. The arrows come from `data-sort` on each `<th>` heading; until a visitor clicks, the order is the order in the file.
+- **The list of 25 November 2026:** 187 rows, from the accommodation sheet plus the IIT Kanpur members. A missing affiliation is written —.
 
-### 4.8 Shortlisted posters and talks
+### 4.8 Poster page
 
-`shortlisted.html` has two lists, `SHORTLISTED TALKS` and `SHORTLISTED POSTERS`. Each entry is one `<li class="entry">` with a number (T01, P01 …), title, authors, affiliations, an optional abstract link and the session. Wrap the presenting author in `<span class="presenter">…</span>` to underline the name.
+`shortlisted.html` → `POSTER PRESENTERS`: a table with one `<tr>` per presenter (name and affiliation), in alphabetical order by first name, like the Speakers page. Copy the template in the comment to add a presenter, and change the number next to the heading ("36 presenters").
 
 ### 4.9 The schedule
 
-`schedule.html`: each day is a `<section class="day" id="day-N">` and each row an `<li class="slot slot--KIND">`, where the kind is `review`, `talk`, `poster`, `discussion`, `break` or `social`. The template with every field is in the comment "HOW THE TIMETABLE WORKS". Delete the "Sessions to be announced" row of a day once it has real rows. Each day names its venue; directions to both venues are linked once, in the page introduction (to the Information page).
+`schedule.html`: each day is a `<section class="day" id="day-N">` and each row an `<li class="slot …">`. The classes of a row set its label and its colour: `slot--review` (review talk, light orange), `slot--talk slot--faculty` (faculty talk, light teal), `slot--talk slot--short` (postdoc / PhD talk, light blue), `slot--review slot--summary` (summary talk, light plum), `slot--break` (tea, sand), `slot--break slot--lunch` (lunch, wheat), and `slot--social`, `slot--poster`, `slot--discussion` (white). The list and a template are in the comment "HOW THE TIMETABLE WORKS"; the colours are in `css/style.css` under "Timetable colours", with the key under the page title. Each row gives only the speaker's name: no affiliations, and talk titles go on the Speakers page. Each day names its venue, with a link to directions.
 
-To add a day, copy a whole day section, change its number, and add a link for it in the day links at the top. The example rows (`data-preview-only hidden`) are invisible to visitors: copy one, delete `data-preview-only hidden` and the Example badge, and edit it.
+Each row is as tall as its length: `js/main.js` (section 10) reads the time ("09:30–10:30" = 60 minutes) and the height follows, so a 60-minute talk is twice as tall as a 30-minute one. A row without an end time ("From 17:30") is as tall as a 30-minute faculty talk. Nothing to set by hand: change the time and the height changes with it.
+
+To add a day, copy a whole day section, change its number, and add a link for it in the day links at the top.
 
 ### 4.10 Slides and videos
 
@@ -293,7 +302,7 @@ README.md                This file
 css/style.css            The whole design. Section 1 = colours and fonts
 js/main.js               Mobile menu, empty sections, maths, preview mode, "Copy" buttons
                          for e-mails, the participants search and sort, new tab for links
-                         to other websites
+                         to other websites, row heights of the schedule
 js/string-animation.js   The string animation on the home page
 js/slideshow.js          The photo slideshow on the home page
 js/gallery.js            The photo viewer of the Gallery page

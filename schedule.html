@@ -57,15 +57,22 @@
     <div class="wrap">
       <p class="eyebrow">NSM 2026 · <b>Schedule</b></p>
       <h1>The <em>schedule</em></h1>
-      <p class="lead">Talks, sessions and breaks, day by day, from 15 to 19 December 2026. All times are Indian Standard Time (IST). The timetable will be published here by 1 December 2026.</p>
+      <p class="lead">Talks, sessions and breaks, day by day, from 15 to 19 December 2026. All times are Indian Standard Time (IST).</p>
+      <p class="callout schedule-note mt-5">Talk titles are listed on the <a href="speakers.html">Speakers page</a>.</p>
       <!-- When a PDF of the schedule exists, put it in assets/docs/ and remove the comment marks around this line:
       <p class="mt-5"><a class="btn" href="assets/docs/nsm2026-schedule.pdf">Download the schedule (PDF)</a></p>
       -->
-      <ul class="legend mt-5" aria-label="Symbols used in the timetable">
-        <li><span aria-hidden="true">△</span>Talk</li>
+      <!-- COLOUR KEY: each key--… class has the colour of the matching rows below -->
+      <ul class="legend legend--key mt-5" aria-label="Types of session in the timetable">
+        <li class="key--review"><span aria-hidden="true">◇</span>Review talk</li>
+        <li class="key--faculty"><span aria-hidden="true">△</span>Faculty talk</li>
+        <li class="key--short"><span aria-hidden="true">△</span>Short talk (postdoc / PhD)</li>
+        <li class="key--summary"><span aria-hidden="true">◇</span>Summary talk</li>
+        <li class="key--break"><span aria-hidden="true">○</span>Break</li>
+        <li class="key--lunch"><span aria-hidden="true">○</span>Lunch</li>
+        <li><span aria-hidden="true">☆</span>Event</li>
         <li><span aria-hidden="true">□</span>Posters</li>
         <li><span aria-hidden="true">◎</span>Discussion</li>
-        <li><span aria-hidden="true">○</span>Break</li>
       </ul>
     </div>
   </header>
@@ -79,7 +86,6 @@
         <li><a href="#day-3">Day 3 · 17 Dec</a></li>
         <li><a href="#day-4">Day 4 · 18 Dec</a></li>
         <li><a href="#day-5">Day 5 · 19 Dec</a></li>
-        <li><a href="#materials" data-preview-only hidden>Talk materials</a></li>
       </ul>
     </div>
   </nav>
@@ -90,31 +96,38 @@
       <!-- =================================================================
            HOW THE TIMETABLE WORKS
            Each day is a <section class="day" id="day-N">.
-           Each row is an <li class="slot slot--KIND">, where KIND is one of
-             review · talk · poster · discussion · break · social
-           and the symbol in .slot__kind matches the legend above.
+           Each row is an <li class="slot slot--KIND">. KIND and the symbol
+           in .slot__kind (it matches the legend above):
+             slot--review                ◇ Review talk     (light orange)
+             slot--talk slot--faculty    △ Faculty talk    (light teal)
+             slot--talk slot--short      △ Short talk      (light blue; postdoc / PhD)
+             slot--review slot--summary  ◇ Summary talk    (light plum)
+             slot--break                 ○ Break           (sand; tea, high tea)
+             slot--break slot--lunch     ○ Break           (wheat; lunch)
+             slot--social                ☆ Event           (white)
+             slot--poster                □ Posters         (white)
+             slot--discussion            ◎ Discussion      (white)
+           The colours are set in css/style.css ("Timetable colours").
+           The height of each row follows its time by itself (js/main.js,
+           section 10): 60 minutes is twice as tall as 30. A row without
+           an end time ("From 17:30") is as tall as a 30-minute talk.
+           Talk titles and affiliations are NOT written here; titles go on
+           the Speakers page.
 
-           TEMPLATE for one talk (copy, paste, edit; delete lines you do not need):
-           <li class="slot slot--talk">
-             <p class="slot__time">09:30–10:15</p>
-             <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
-             <div>
-               <p class="slot__title">Title of the talk ($\mathcal{N}=4$ works)</p>
-               <p class="slot__who">Speaker Name <span class="affil">· Institute</span></p>
-               <p class="slot__where">Chair: Name · Lecture Hall X</p>
+           TEMPLATE for one talk (copy, paste, edit):
+           <li class="slot slot--talk slot--faculty">
+             <p class="slot__time">09:30–10:00</p>
+             <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+             <div><p class="slot__title">Speaker Name</p></div>
+           </li>
+           Slides or a recording can be added under .slot__title:
                <ul class="slot__res">
                  <li><a class="res-link res-link--slides" href="assets/talks/surname-slides.pdf">Slides</a></li>
                  <li><a class="res-link res-link--video" href="https://video-link">Video</a></li>
                </ul>
-             </div>
-           </li>
-           Leave out the <ul class="slot__res"> … </ul> lines until slides or
-           a recording exist.
 
-           Rows marked  data-preview-only hidden  are EXAMPLES: visitors
-           never see them; open schedule.html?preview to look at them.
-           To turn an example into a real row, delete "data-preview-only
-           hidden" and the Example badge, then edit the text.
+           Source: the schedule PDF (v5), with the organisers' corrections
+           of 26 November 2026.
            ================================================================= -->
 
       <!-- ============================ DAY 1 ============================ -->
@@ -124,53 +137,95 @@
           <p class="day__meta">Tuesday 15 December 2026 · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=26.5108868,80.2341719">Lecture Hall 18 (L-18)</a></p>
         </div>
         <ol class="timetable">
-          <li class="slot" data-hide-in-preview>
-            <p class="slot__time">—</p>
-            <p class="slot__kind">&nbsp;</p>
-            <div><p class="tba-note">Sessions to be announced.</p></div>
+          <li class="slot slot--social">
+            <p class="slot__time">08:30–09:30</p>
+            <p class="slot__kind"><span aria-hidden="true">☆</span>Event</p>
+            <div><p class="slot__title">Registration and inauguration</p></div>
           </li>
-
-          <!-- EXAMPLES (hidden from visitors) -->
-          <li class="slot slot--social" data-preview-only hidden>
-            <p class="slot__time">hh:mm</p>
-            <p class="slot__kind"><span aria-hidden="true">☆</span>Social</p>
-            <div><p class="slot__title">Registration and welcome <span class="sample-badge">Example</span></p></div>
+          <li class="slot slot--review">
+            <p class="slot__time">09:30–10:30</p>
+            <p class="slot__kind"><span aria-hidden="true">◇</span>Review talk</p>
+            <div><p class="slot__title">Ashoke Sen</p></div>
           </li>
-          <li class="slot slot--review" data-preview-only hidden>
-            <p class="slot__time">hh:mm–hh:mm</p>
-            <p class="slot__kind"><span aria-hidden="true">◇</span>Review</p>
-            <div>
-              <p class="slot__title">Title of a review talk <span class="sample-badge">Example</span></p>
-              <p class="slot__who">Speaker name <span class="affil">· Institute</span></p>
-              <p class="slot__where">Chair: Name · Lecture hall</p>
-            </div>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">10:30–11:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Roji Pius</p></div>
           </li>
-          <li class="slot slot--break" data-preview-only hidden>
-            <p class="slot__time">hh:mm–hh:mm</p>
+          <li class="slot slot--break">
+            <p class="slot__time">11:00–11:30</p>
             <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
-            <div><p class="slot__title">Tea <span class="sample-badge">Example</span></p></div>
+            <div><p class="slot__title">Tea break</p></div>
           </li>
-          <li class="slot slot--talk" data-preview-only hidden>
-            <p class="slot__time">hh:mm–hh:mm</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
-            <div>
-              <p class="slot__title">Title of a talk, with maths such as $\mathcal{N}=4$ <span class="sample-badge">Example</span></p>
-              <p class="slot__who">Speaker name <span class="affil">· Institute</span></p>
-              <ul class="slot__res">
-                <li><a class="res-link res-link--slides" href="#materials">Slides</a></li>
-                <li><a class="res-link res-link--video" href="#materials">Video</a></li>
-              </ul>
-            </div>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">11:30–12:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Sucheta Majumdar</p></div>
           </li>
-          <li class="slot slot--poster" data-preview-only hidden>
-            <p class="slot__time">hh:mm–hh:mm</p>
-            <p class="slot__kind"><span aria-hidden="true">□</span>Posters</p>
-            <div><p class="slot__title">Lunch and poster session <span class="sample-badge">Example</span></p></div>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:00–12:15</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Jayashish Das</p></div>
           </li>
-          <li class="slot slot--discussion" data-preview-only hidden>
-            <p class="slot__time">hh:mm–hh:mm</p>
-            <p class="slot__kind"><span aria-hidden="true">◎</span>Discussion</p>
-            <div><p class="slot__title">Discussion session <span class="sample-badge">Example</span></p></div>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:15–12:30</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Rhitaparna Pal</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:30–12:45</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Anirban Roy Chowdhury</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:45–13:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Saikat Biswas</p></div>
+          </li>
+          <li class="slot slot--break slot--lunch">
+            <p class="slot__time">13:00–14:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">Lunch</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">14:30–15:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Aritra Banerjee</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:00–15:15</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Pradipta Sankar Pathak</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:15–15:30</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Akashdeep Roy</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">15:30–16:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Suddhasattwa Brahma</p></div>
+          </li>
+          <li class="slot slot--break">
+            <p class="slot__time">16:00–16:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">Tea break</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">16:30–17:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Debajyoti Sarkar</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">17:00–17:15</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Arundhati Goldar</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">17:15–17:30</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Aditya Sharma</p></div>
           </li>
         </ol>
       </section>
@@ -182,10 +237,65 @@
           <p class="day__meta">Wednesday 16 December 2026 · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=26.5089907,80.2345859">Outreach Auditorium</a></p>
         </div>
         <ol class="timetable">
-          <li class="slot">
-            <p class="slot__time">—</p>
-            <p class="slot__kind">&nbsp;</p>
-            <div><p class="tba-note">Sessions to be announced.</p></div>
+          <li class="slot slot--review">
+            <p class="slot__time">09:30–10:30</p>
+            <p class="slot__kind"><span aria-hidden="true">◇</span>Review talk</p>
+            <div><p class="slot__title">Rajesh Gopakumar</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">10:30–11:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Suresh Govindarajan</p></div>
+          </li>
+          <li class="slot slot--break">
+            <p class="slot__time">11:00–11:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">Tea break</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">11:30–12:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Parijat Dey</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">12:00–12:30</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Suvankar Dutta</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:30–12:45</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Rushikesh Suresh Suroshe</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:45–13:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Vivek Singh</p></div>
+          </li>
+          <li class="slot slot--break slot--lunch">
+            <p class="slot__time">13:00–14:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">Lunch</p></div>
+          </li>
+          <li class="slot slot--social">
+            <p class="slot__time">14:30–15:00</p>
+            <p class="slot__kind"><span aria-hidden="true">☆</span>Event</p>
+            <div><p class="slot__title">General Body Meeting</p></div>
+          </li>
+          <li class="slot slot--poster">
+            <p class="slot__time">15:00–17:00</p>
+            <p class="slot__kind"><span aria-hidden="true">□</span>Posters</p>
+            <div><p class="slot__title">Poster session</p></div>
+          </li>
+          <li class="slot slot--social">
+            <p class="slot__time">17:00–17:30</p>
+            <p class="slot__kind"><span aria-hidden="true">☆</span>Event</p>
+            <div><p class="slot__title">Felicitation</p></div>
+          </li>
+          <li class="slot slot--social">
+            <p class="slot__time">From 17:30</p>
+            <p class="slot__kind"><span aria-hidden="true">☆</span>Event</p>
+            <div><p class="slot__title">Conference dinner</p></div>
           </li>
         </ol>
       </section>
@@ -197,10 +307,105 @@
           <p class="day__meta">Thursday 17 December 2026 · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=26.5089907,80.2345859">Outreach Auditorium</a></p>
         </div>
         <ol class="timetable">
-          <li class="slot">
-            <p class="slot__time">—</p>
-            <p class="slot__kind">&nbsp;</p>
-            <div><p class="tba-note">Sessions to be announced.</p></div>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">09:30–10:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Bindusar Sahoo</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">10:00–10:15</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Baishali Roy</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">10:15–10:30</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Debapriyo Chowdhury</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">10:30–11:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Pratik Rath</p></div>
+          </li>
+          <li class="slot slot--break">
+            <p class="slot__time">11:00–11:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">Tea break</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">11:30–12:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Alok Laddha</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:00–12:15</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Deep Mazumdar</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:15–12:30</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Abhik Bhattacharjee</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:30–12:45</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Avik Chakraborty</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:45–13:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Vaibhav</p></div>
+          </li>
+          <li class="slot slot--break slot--lunch">
+            <p class="slot__time">13:00–14:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">Lunch</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">14:30–15:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Jyotirmoy Bhattacharya</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:00–15:15</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Pronoy Chakraborty</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:15–15:30</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Shivam Singh Kushwah</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:30–15:45</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Harsh</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:45–16:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Pratik Das</p></div>
+          </li>
+          <li class="slot slot--break">
+            <p class="slot__time">16:00–16:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">Tea break</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">16:30–17:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Koushik Ray</p></div>
+          </li>
+          <li class="slot slot--break">
+            <p class="slot__time">17:00–17:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">High tea</p></div>
+          </li>
+          <li class="slot slot--social">
+            <p class="slot__time">From 17:30</p>
+            <p class="slot__kind"><span aria-hidden="true">☆</span>Event</p>
+            <div><p class="slot__title">Public talk</p><p class="slot__who">Ashoke Sen</p></div>
           </li>
         </ol>
       </section>
@@ -212,10 +417,105 @@
           <p class="day__meta">Friday 18 December 2026 · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=26.5108868,80.2341719">Lecture Hall 18 (L-18)</a></p>
         </div>
         <ol class="timetable">
-          <li class="slot">
-            <p class="slot__time">—</p>
-            <p class="slot__kind">&nbsp;</p>
-            <div><p class="tba-note">Sessions to be announced.</p></div>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">09:30–10:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Nabamita Banerjee</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">10:00–10:15</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Aditya Hebbar</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">10:15–10:30</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Arpit Das</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">10:30–11:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Suman Kundu</p></div>
+          </li>
+          <li class="slot slot--break">
+            <p class="slot__time">11:00–11:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">Tea break</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">11:30–11:45</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Sanhita Parihar</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">11:45–12:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Rahul Shaw</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">12:00–12:30</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Parthajit Biswas</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:30–12:45</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Sourish Banerjee</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:45–13:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Indranil Dey</p></div>
+          </li>
+          <li class="slot slot--break slot--lunch">
+            <p class="slot__time">13:00–14:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">Lunch</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">14:30–15:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Sridip Pal</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:00–15:15</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Sitender Kashyap</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:15–15:30</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Priyadarshini Pandit</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:30–15:45</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Ankur Dey</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:45–16:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Astha Kakkar</p></div>
+          </li>
+          <li class="slot slot--break">
+            <p class="slot__time">16:00–16:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">Tea break</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">16:30–16:45</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Sachin Grover</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">16:45–17:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Parashar Chatterjee</p></div>
+          </li>
+          <li class="slot slot--discussion">
+            <p class="slot__time">17:00–17:30</p>
+            <p class="slot__kind"><span aria-hidden="true">◎</span>Discussion</p>
+            <div><p class="slot__title">Research in the age of AI</p><p class="slot__who">Led by Alok Laddha</p></div>
           </li>
         </ol>
       </section>
@@ -231,10 +531,100 @@
           <p class="day__meta">Saturday 19 December 2026 · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=26.5108868,80.2341719">Lecture Hall 18 (L-18)</a></p>
         </div>
         <ol class="timetable">
-          <li class="slot">
-            <p class="slot__time">—</p>
-            <p class="slot__kind">&nbsp;</p>
-            <div><p class="tba-note">Sessions to be announced.</p></div>
+          <li class="slot slot--review">
+            <p class="slot__time">09:30–10:30</p>
+            <p class="slot__kind"><span aria-hidden="true">◇</span>Review talk</p>
+            <div><p class="slot__title">Shiraz Minwalla</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">10:30–10:45</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Jaydeep Kumar Basak</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">10:45–11:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Somnath Porey</p></div>
+          </li>
+          <li class="slot slot--break">
+            <p class="slot__time">11:00–11:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">Tea break</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">11:30–12:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Subramanya Hegde</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:00–12:15</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Jagannath Santara</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:15–12:30</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Jatin Narde</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:30–12:45</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Sourav Maji</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">12:45–13:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Tanmoy Sengupta</p></div>
+          </li>
+          <li class="slot slot--break slot--lunch">
+            <p class="slot__time">13:00–14:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">Lunch</p></div>
+          </li>
+          <li class="slot slot--talk slot--faculty">
+            <p class="slot__time">14:30–15:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <div><p class="slot__title">Ronak Soni</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:00–15:15</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Kanhu Kishore Nanda</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:15–15:30</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Sachin Chauhan</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:30–15:45</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Shanmugapriya Prakasam</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">15:45–16:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Kaustubh Singhi</p></div>
+          </li>
+          <li class="slot slot--break">
+            <p class="slot__time">16:00–16:30</p>
+            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
+            <div><p class="slot__title">Tea break</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">16:30–16:45</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title">Waheed Ahmad Dar</p></div>
+          </li>
+          <li class="slot slot--talk slot--short">
+            <p class="slot__time">16:45–17:00</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
+            <div><p class="slot__title"><span class="tba">TBA</span></p></div>
+          </li>
+          <li class="slot slot--review slot--summary">
+            <p class="slot__time">From 17:00</p>
+            <p class="slot__kind"><span aria-hidden="true">◇</span>Summary talk</p>
+            <div><p class="slot__title">Sunil Mukhi</p></div>
           </li>
         </ol>
       </section>
@@ -247,7 +637,7 @@
        TALK MATERIALS (slides and recordings)
        -------------------------------------------------------------------
        This whole section stays HIDDEN until it contains at least one
-       entry without "data-preview-only hidden". So nothing empty ever
+       entry (<li class="material" data-item>). So nothing empty ever
        shows on the live site.
 
        TO ADD SLIDES OR A VIDEO
@@ -285,25 +675,6 @@
       <ul class="materials">
         <!-- Real entries go here. -->
 
-        <!-- EXAMPLES (hidden from visitors; shown with ?preview) -->
-        <li class="material" data-item data-preview-only hidden>
-          <p class="material__who">Speaker name · Institute <span class="sample-badge">Example</span></p>
-          <p class="material__title">Title of a talk</p>
-          <p class="material__session">Day 1 · hh:mm</p>
-          <ul class="slot__res">
-            <li><a class="res-link res-link--slides" href="#materials">Slides</a></li>
-            <li><a class="res-link res-link--video" href="#materials">Video</a></li>
-          </ul>
-        </li>
-        <li class="material" data-item data-preview-only hidden>
-          <p class="material__who">Speaker name · Institute <span class="sample-badge">Example</span></p>
-          <p class="material__title">Title of another talk</p>
-          <p class="material__session">Day 2 · hh:mm</p>
-          <ul class="slot__res">
-            <li><a class="res-link res-link--slides" href="#materials">Slides</a></li>
-            <li><a class="res-link res-link--other" href="#materials">Notes</a></li>
-          </ul>
-        </li>
       </ul>
     </div>
   </section>

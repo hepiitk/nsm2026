@@ -19,8 +19,9 @@
       arrow of a column heading, and a count by position.
    9. Links to other websites and to PDF files open in a new tab (other
       links within this site open in the same tab).
+  10. Schedule: each row is as tall as its length in minutes.
    Preview mode: open any page with ?preview after its address to see the
-   example entries (data-preview-only); visitors never see them.
+   updates that are not public yet (see "GO LIVE" below to publish them).
 
    You do not need to edit this file to change any content.
    ===================================================================== */
@@ -56,17 +57,33 @@
   }
 
   /* ---------- Preview mode ----------
+     An update that is ready but not public yet is marked in the HTML:
+       data-preview-only hidden   the new content (visitors do not see it)
+       data-hide-in-preview       the old content it replaces
      Add ?preview to a page's address (e.g. schedule.html?preview) to see
-     the example entries marked data-preview-only. Visitors never see them. */
-  if (/[?&]preview\b/.test(window.location.search) || window.NSM_PREVIEW === true) {
-    var examples = document.querySelectorAll("[data-preview-only]");
-    for (var e = 0; e < examples.length; e++) examples[e].hidden = false;
-    var hidden = document.querySelectorAll("[data-hide-in-preview]");
-    for (var h = 0; h < hidden.length; h++) hidden[h].hidden = true;
-    if (examples.length) {
-      var banner = document.createElement("p");
+     the page with the update.
+
+     GO LIVE: change  false  to  true  on the line below. Every visitor
+     then sees the updates on all pages (and no longer the old content).
+     Before preparing the NEXT update in preview, make the change permanent
+     in the .html files (VS Code: Edit > Replace in Files):
+       1. replace  " data-hide-in-preview"      with  " hidden"
+       2. replace  " data-preview-only hidden"  with  nothing
+     and set this line back to false. */
+  var PREVIEW_IS_LIVE = false;
+  var previewAsked = /[?&]preview\b/.test(window.location.search) || window.NSM_PREVIEW === true;
+  if (PREVIEW_IS_LIVE || previewAsked) {
+    var updates = document.querySelectorAll("[data-preview-only]");
+    for (var e = 0; e < updates.length; e++) updates[e].hidden = false;
+    var replaced = document.querySelectorAll("[data-hide-in-preview]");
+    for (var h = 0; h < replaced.length; h++) replaced[h].hidden = true;
+    if (previewAsked && (updates.length || replaced.length)) {
+      var banner = document.createElement("aside");
       banner.className = "preview-banner";
-      banner.textContent = "Preview mode: example entries are shown. Visitors do not see them.";
+      banner.setAttribute("aria-label", "Preview mode");
+      banner.textContent = PREVIEW_IS_LIVE
+        ? "Preview mode: the updates are live; visitors see this page as it is shown here."
+        : "Preview mode: updates that visitors do not see yet are shown.";
       document.body.appendChild(banner);
     }
   }
@@ -330,8 +347,8 @@
         btn.className = "sort-btn";
         while (th.firstChild) btn.appendChild(th.firstChild);
         btn.insertAdjacentHTML("beforeend", ARROWS);
-        btn.title = "Sort by " + btn.textContent.trim().toLowerCase();
         th.appendChild(btn);
+        btn.title = "Sort by " + (btn.innerText || btn.textContent).trim().toLowerCase();   /* innerText: only the words shown */
         btn.addEventListener("click", function () {
           if (state.v === v) state.dir = -state.dir; else { state.v = v; state.dir = 1; }
           sortRows();
@@ -373,6 +390,28 @@
       update();
     })(boxes[b]);
   }
+
+  /* ---------- 10. Schedule: row height in proportion to the length ----------
+     Reads the time of each row of the timetable ("09:30–10:30" = 60
+     minutes) and puts it on the row as --minutes; css/style.css ("Row
+     height") turns the minutes into the height, so a 60-minute talk is
+     twice as tall as a 30-minute one. A row without an end time
+     ("From 17:30") counts as 30 minutes, the length of a faculty talk.
+     Nothing to edit here: change the time in schedule.html and the
+     height follows. */
+  (function () {
+    var OPEN_ENDED = 30;
+    var rows = document.querySelectorAll(".timetable > .slot");
+    for (var i = 0; i < rows.length; i++) {
+      var time = rows[i].querySelector(".slot__time");
+      if (!time) continue;
+      var t = time.textContent;
+      var span = t.match(/(\d{1,2})[:.](\d{2})\s*[–—-]\s*(\d{1,2})[:.](\d{2})/);
+      var minutes = span ? (span[3] * 60 + +span[4]) - (span[1] * 60 + +span[2])
+                         : (/\d{1,2}[:.]\d{2}/.test(t) ? OPEN_ENDED : 0);
+      if (minutes > 0) rows[i].style.setProperty("--minutes", minutes);
+    }
+  })();
 
   /* ---------- 9. Links to other websites and PDFs open in a new tab ----------
      A link counts as "another website" when it starts with http:// or
