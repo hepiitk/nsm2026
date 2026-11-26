@@ -396,7 +396,7 @@
      minutes) and puts it on the row as --minutes; css/style.css ("Row
      height") turns the minutes into the height, so a 60-minute talk is
      twice as tall as a 30-minute one. A row without an end time
-     ("From 17:30") counts as 30 minutes, the length of a faculty talk.
+     ("From 17:15") counts as 30 minutes, the length of a talk.
      Nothing to edit here: change the time in schedule.html and the
      height follows. */
   (function () {

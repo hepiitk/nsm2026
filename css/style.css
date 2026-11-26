@@ -1117,8 +1117,8 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
    look above. --slot-bg is the tint, --slot-bar the bar and the symbol.
    The same classes, written key--…, colour the key under the page title. */
 .slot--review, .key--review   { --slot-bg: #f7e9df; --slot-bar: #a8421a; }   /* review talk: light orange */
-.slot--faculty, .key--faculty { --slot-bg: #e0efe9; --slot-bar: #0b6d66; }   /* faculty talk: light teal */
-.slot--short, .key--short     { --slot-bg: #e8eaf8; --slot-bar: #4b5d91; }   /* postdoc / PhD talk: light blue */
+.slot--faculty, .key--faculty { --slot-bg: #e0efe9; --slot-bar: #0b6d66; }   /* talk (30 min): light teal */
+.slot--short, .key--short     { --slot-bg: #e8eaf8; --slot-bar: #4b5d91; }   /* short talk (15 min): light blue */
 .slot--summary, .key--summary { --slot-bg: #f1e7f0; --slot-bar: #7b4a7f; }   /* summary talk: light plum */
 .slot--break, .key--break     { --slot-bg: #efebe2; --slot-bar: #b1a58c; }   /* tea break: sand */
 .slot--lunch, .key--lunch     { --slot-bg: #f6ecd2; --slot-bar: #a77d22; }   /* lunch: wheat */

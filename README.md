@@ -192,7 +192,7 @@ A click on the address opens the e-mail program; a small "Copy" button added aft
 
 ### 4.6 Speakers
 
-`speakers.html` → `SPEAKERS BY TYPE OF TALK`: four groups, Review talks, Faculty talks, Postdoctoral and PhD student talks, and Summary talk, each a table with one `<tr>` per speaker (name, affiliation, talk title), in alphabetical order by first name. Copy the template in the comment to add a speaker at their place in the alphabet, and write each institute the same way every time (for example IIT Kharagpur, IISER Bhopal, TIFR Mumbai). To add a talk title, replace `<span class="tba">TBA</span>` with the title.
+`speakers.html` → `SPEAKERS BY TYPE OF TALK`: four groups, Review talks, Talks, Short talks and Summary talk, each a table with one `<tr>` per speaker (name, affiliation, talk title), in alphabetical order by first name. Copy the template in the comment to add a speaker at their place in the alphabet, and write each institute the same way every time (for example IIT Kharagpur, IISER Bhopal, TIFR Mumbai). To add a talk title, replace `<span class="tba">TBA</span>` with the title.
 
 ### 4.7 Participants
 
@@ -215,9 +215,9 @@ For a long list use the editor: **Page → Fill a table from a spreadsheet**. It
 
 ### 4.9 The schedule
 
-`schedule.html`: each day is a `<section class="day" id="day-N">` and each row an `<li class="slot …">`. The classes of a row set its label and its colour: `slot--review` (review talk, light orange), `slot--talk slot--faculty` (faculty talk, light teal), `slot--talk slot--short` (postdoc / PhD talk, light blue), `slot--review slot--summary` (summary talk, light plum), `slot--break` (tea, sand), `slot--break slot--lunch` (lunch, wheat), and `slot--social`, `slot--poster`, `slot--discussion` (white). The list and a template are in the comment "HOW THE TIMETABLE WORKS"; the colours are in `css/style.css` under "Timetable colours", with the key under the page title. Each row gives only the speaker's name: no affiliations, and talk titles go on the Speakers page. Each day names its venue, with a link to directions.
+`schedule.html`: each day is a `<section class="day" id="day-N">` and each row an `<li class="slot …">`. The classes of a row set its label and its colour: `slot--review` (review talk, light orange), `slot--talk slot--faculty` (talk, light teal), `slot--talk slot--short` (short talk, light blue), `slot--review slot--summary` (summary talk, light plum), `slot--break` (tea, sand), `slot--break slot--lunch` (lunch, wheat), and `slot--social`, `slot--poster`, `slot--discussion` (white). The list and a template are in the comment "HOW THE TIMETABLE WORKS"; the colours are in `css/style.css` under "Timetable colours", with the key under the page title. Each row gives only the speaker's name: no affiliations, and talk titles go on the Speakers page. Each day names its venue, with a link to directions.
 
-Each row is as tall as its length: `js/main.js` (section 10) reads the time ("09:30–10:30" = 60 minutes) and the height follows, so a 60-minute talk is twice as tall as a 30-minute one. A row without an end time ("From 17:30") is as tall as a 30-minute faculty talk. Nothing to set by hand: change the time and the height changes with it.
+Each row is as tall as its length: `js/main.js` (section 10) reads the time ("09:30–10:30" = 60 minutes) and the height follows, so a 60-minute talk is twice as tall as a 30-minute one. A row without an end time ("From 17:15") is as tall as a 30-minute talk. Nothing to set by hand: change the time and the height changes with it.
 
 To add a day, copy a whole day section, change its number, and add a link for it in the day links at the top.
 

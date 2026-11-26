@@ -65,8 +65,8 @@
       <!-- COLOUR KEY: each key--… class has the colour of the matching rows below -->
       <ul class="legend legend--key mt-5" aria-label="Types of session in the timetable">
         <li class="key--review"><span aria-hidden="true">◇</span>Review talk</li>
-        <li class="key--faculty"><span aria-hidden="true">△</span>Faculty talk</li>
-        <li class="key--short"><span aria-hidden="true">△</span>Short talk (postdoc / PhD)</li>
+        <li class="key--faculty"><span aria-hidden="true">△</span>Talk</li>
+        <li class="key--short"><span aria-hidden="true">△</span>Short talk</li>
         <li class="key--summary"><span aria-hidden="true">◇</span>Summary talk</li>
         <li class="key--break"><span aria-hidden="true">○</span>Break</li>
         <li class="key--lunch"><span aria-hidden="true">○</span>Lunch</li>
@@ -99,8 +99,8 @@
            Each row is an <li class="slot slot--KIND">. KIND and the symbol
            in .slot__kind (it matches the legend above):
              slot--review                ◇ Review talk     (light orange)
-             slot--talk slot--faculty    △ Faculty talk    (light teal)
-             slot--talk slot--short      △ Short talk      (light blue; postdoc / PhD)
+             slot--talk slot--faculty    △ Talk            (light teal; 30 min)
+             slot--talk slot--short      △ Short talk      (light blue; 15 min)
              slot--review slot--summary  ◇ Summary talk    (light plum)
              slot--break                 ○ Break           (sand; tea, high tea)
              slot--break slot--lunch     ○ Break           (wheat; lunch)
@@ -117,7 +117,7 @@
            TEMPLATE for one talk (copy, paste, edit):
            <li class="slot slot--talk slot--faculty">
              <p class="slot__time">09:30–10:00</p>
-             <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+             <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
              <div><p class="slot__title">Speaker Name</p></div>
            </li>
            Slides or a recording can be added under .slot__title:
@@ -149,7 +149,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">10:30–11:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Roji Pius</p></div>
           </li>
           <li class="slot slot--break">
@@ -159,7 +159,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">11:30–12:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Sucheta Majumdar</p></div>
           </li>
           <li class="slot slot--talk slot--short">
@@ -189,7 +189,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">14:30–15:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Aritra Banerjee</p></div>
           </li>
           <li class="slot slot--talk slot--short">
@@ -204,7 +204,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">15:30–16:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Suddhasattwa Brahma</p></div>
           </li>
           <li class="slot slot--break">
@@ -214,7 +214,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">16:30–17:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Debajyoti Sarkar</p></div>
           </li>
           <li class="slot slot--talk slot--short">
@@ -244,7 +244,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">10:30–11:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Suresh Govindarajan</p></div>
           </li>
           <li class="slot slot--break">
@@ -254,12 +254,12 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">11:30–12:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Parijat Dey</p></div>
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">12:00–12:30</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Suvankar Dutta</p></div>
           </li>
           <li class="slot slot--talk slot--short">
@@ -290,7 +290,7 @@
           <li class="slot slot--social">
             <p class="slot__time">17:00–17:30</p>
             <p class="slot__kind"><span aria-hidden="true">☆</span>Event</p>
-            <div><p class="slot__title">Felicitation</p></div>
+            <div><p class="slot__title">Special event</p></div>
           </li>
           <li class="slot slot--social">
             <p class="slot__time">From 17:30</p>
@@ -309,7 +309,7 @@
         <ol class="timetable">
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">09:30–10:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Bindusar Sahoo</p></div>
           </li>
           <li class="slot slot--talk slot--short">
@@ -324,7 +324,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">10:30–11:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Pratik Rath</p></div>
           </li>
           <li class="slot slot--break">
@@ -334,7 +334,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">11:30–12:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Alok Laddha</p></div>
           </li>
           <li class="slot slot--talk slot--short">
@@ -364,7 +364,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">14:30–15:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Jyotirmoy Bhattacharya</p></div>
           </li>
           <li class="slot slot--talk slot--short">
@@ -394,16 +394,16 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">16:30–17:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Koushik Ray</p></div>
           </li>
           <li class="slot slot--break">
-            <p class="slot__time">17:00–17:30</p>
+            <p class="slot__time">17:00–17:15</p>
             <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
             <div><p class="slot__title">High tea</p></div>
           </li>
           <li class="slot slot--social">
-            <p class="slot__time">From 17:30</p>
+            <p class="slot__time">From 17:15</p>
             <p class="slot__kind"><span aria-hidden="true">☆</span>Event</p>
             <div><p class="slot__title">Public talk</p><p class="slot__who">Ashoke Sen</p></div>
           </li>
@@ -419,7 +419,7 @@
         <ol class="timetable">
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">09:30–10:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Nabamita Banerjee</p></div>
           </li>
           <li class="slot slot--talk slot--short">
@@ -434,7 +434,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">10:30–11:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Suman Kundu</p></div>
           </li>
           <li class="slot slot--break">
@@ -454,7 +454,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">12:00–12:30</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Parthajit Biswas</p></div>
           </li>
           <li class="slot slot--talk slot--short">
@@ -474,7 +474,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">14:30–15:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Sridip Pal</p></div>
           </li>
           <li class="slot slot--talk slot--short">
@@ -553,7 +553,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">11:30–12:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Subramanya Hegde</p></div>
           </li>
           <li class="slot slot--talk slot--short">
@@ -583,7 +583,7 @@
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">14:30–15:00</p>
-            <p class="slot__kind"><span aria-hidden="true">△</span>Faculty talk</p>
+            <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Ronak Soni</p></div>
           </li>
           <li class="slot slot--talk slot--short">
