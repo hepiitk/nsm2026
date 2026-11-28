@@ -1120,8 +1120,8 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
 .slot--faculty, .key--faculty { --slot-bg: #e0efe9; --slot-bar: #0b6d66; }   /* talk (30 min): light teal */
 .slot--short, .key--short     { --slot-bg: #e8eaf8; --slot-bar: #4b5d91; }   /* short talk (15 min): light blue */
 .slot--summary, .key--summary { --slot-bg: #f1e7f0; --slot-bar: #7b4a7f; }   /* summary talk: light plum */
-.slot--break, .key--break     { --slot-bg: #efebe2; --slot-bar: #b1a58c; }   /* tea break: sand */
-.slot--lunch, .key--lunch     { --slot-bg: #f6ecd2; --slot-bar: #a77d22; }   /* lunch: wheat */
+.slot--break, .key--break     { --slot-bg: #efebe2; --slot-bar: #b1a58c; --slot-icon: #8a7a5c; }   /* tea break: sand */
+.slot--lunch, .key--lunch     { --slot-bg: #f6ecd2; --slot-bar: #a77d22; --slot-icon: #95701a; }   /* lunch: wheat */
 
 .timetable > .slot[class*="slot--"] {
   margin-top: 0.4rem; padding: 0.55rem 1.1rem 0.55rem 1rem;   /* rows get their height from their length (below) */
@@ -1158,6 +1158,15 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
 .timetable { --per-minute: 0.21rem; }
 .timetable > .slot[class*="slot--"] { min-height: max(0px, calc(var(--minutes, 0) * var(--per-minute) - 0.4rem)); }
 @media (max-width: 759.98px) { .timetable { --per-minute: 0.25rem; } }
+
+/* Small drawings before the title of rows that are not talks (tea, lunch,
+   events …). They are <symbol>s at the top of schedule.html, shown with
+   <svg class="slot__icon"><use href="#icon-…"/></svg>. Colour: a deeper
+   shade of the row's colour (--slot-icon); copper on the white rows. */
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.slot__body { display: flex; align-items: flex-start; gap: 0.6rem; }
+.slot__icon { flex: none; width: 1.4rem; height: 1.4rem; margin-top: 0.02rem; color: var(--slot-icon, var(--copper)); }
+@media (max-width: 759.98px) { .slot__icon { width: 1.3rem; height: 1.3rem; margin-top: 0; } }
 
 /* The colour key under the page title */
 .legend--key { gap: var(--sp-2); }

@@ -219,6 +219,8 @@ For a long list use the editor: **Page → Fill a table from a spreadsheet**. It
 
 Each row is as tall as its length: `js/main.js` (section 10) reads the time ("09:30–10:30" = 60 minutes) and the height follows, so a 60-minute talk is twice as tall as a 30-minute one. A row without an end time ("From 17:15") is as tall as a 30-minute talk. Nothing to set by hand: change the time and the height changes with it.
 
+Rows that are not talks (tea, lunch, registration, the General Body Meeting, posters, the dinner, the discussion) show a small drawing before their title, in a deeper shade of the row's colour. The drawings are defined once at the top of `schedule.html` ("SMALL DRAWINGS", with the list of names); a row uses one with `<svg class="slot__icon" aria-hidden="true" focusable="false"><use href="#icon-tea"/></svg>` inside `<div class="slot__body">`, just before the title. Talks and the special event have none.
+
 To add a day, copy a whole day section, change its number, and add a link for it in the day links at the top.
 
 ### 4.10 Slides and videos
