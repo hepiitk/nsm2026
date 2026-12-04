@@ -207,11 +207,11 @@ For a long list use the editor: **Page → Fill a table from a spreadsheet**. It
 - **Designation:** write Faculty, Postdoc or PhD Scholar. Longer words work too ("PhD student", "Assistant Professor", "Postdoctoral fellow"): the `data-rank` attribute of the `<table>` lists which words belong to which group.
 - **Search and count:** above the table, a search box (name, institution or position) and a count such as "42 participants · 10 faculty · 12 postdocs · 20 students".
 - **Sorting:** visitors click the arrow next to **Name** (by first name), **Affiliation** (everyone from the same institution together, then names alphabetically; "IIT Kanpur", "IIT, Kanpur" and "iit kanpur" count as one) or **Designation** (faculty, postdocs, students). A second click reverses the order. A line separates the groups. The arrows come from `data-sort` on each `<th>` heading; until a visitor clicks, the order is the order in the file.
-- **The list of 25 November 2026:** 187 rows, from the accommodation sheet plus the IIT Kanpur members. A missing affiliation is written —.
+- **The list:** 189 rows: the accommodation sheet plus the IIT Kanpur members (25 November 2026), with Meenu and Semanti Dutta added from the Visitors Hostel guest list (4 December 2026). A missing affiliation is written —.
 
 ### 4.8 Poster page
 
-`shortlisted.html` → `POSTER PRESENTERS`: a table with one `<tr>` per presenter (name and affiliation), in alphabetical order by first name, like the Speakers page. Copy the template in the comment to add a presenter, and change the number next to the heading ("36 presenters").
+`shortlisted.html` → `POSTER PRESENTERS`: a table with one `<tr>` per presenter (name and affiliation), in alphabetical order by first name, like the Speakers page. Copy the template in the comment to add a presenter, and change the number next to the heading ("37 presenters").
 
 ### 4.9 The schedule
 
@@ -310,6 +310,7 @@ js/slideshow.js          The photo slideshow on the home page
 js/gallery.js            The photo viewer of the Gallery page
 js/editor.js             The visual editor (used only by edit.html)
 
+favicon.ico              The browser-tab icon (NSM 2026 logo, 16, 32 and 48 px)
 assets/images/           NSM 2026 logo (favicon.svg + PNG copies), IIT Kanpur emblem, campus plan
 assets/images/campus/    Photos for the home-page slideshow
 assets/images/places/    Photos of the places to eat (Information page)
@@ -347,7 +348,7 @@ Content © 2026 Department of Physics, IIT Kanpur. Third-party parts keep their 
 | `assets/images/uploads/images-2.jpeg` | Outreach Auditorium, supplied by the organisers (October 2026). | **To complete:** photographer or source, and permission. |
 | `assets/images/places/*.jpg` | Places to eat on campus, supplied by the organisers (October 2026); scaled or cropped to a 4 : 3 shape. | **To complete:** photographer or source, and permission. |
 | `assets/images/gallery/…` (when added) | Photos of the meeting. | **To complete:** photographer of each photo, and permission to publish it. |
-| `assets/images/favicon.svg` (the NSM 2026 logo), `favicon-32.png`, `apple-touch-icon.png` | The NSM 2026 logo, made for this site (October 2026): a vibrating closed string around the letters NSM, drawn with the same vibration modes as the string animation. Letters in EB Garamond and IBM Plex Mono, converted to shapes. | © 2026 Department of Physics, IIT Kanpur. |
+| `assets/images/favicon.svg` (the NSM 2026 logo), `favicon-32.png`, `apple-touch-icon.png`, and `favicon.ico` (top folder) | The NSM 2026 logo, made for this site (October 2026): a vibrating closed string around the letters NSM, drawn with the same vibration modes as the string animation. Letters in EB Garamond and IBM Plex Mono, converted to shapes. | © 2026 Department of Physics, IIT Kanpur. |
 | Fonts | EB Garamond, Newsreader, Instrument Sans, IBM Plex Mono | SIL Open Font License 1.1 (`assets/fonts/LICENSE-*.txt`) |
 | KaTeX 0.16.11 | <https://katex.org> | MIT (`assets/vendor/katex/LICENSE.txt`) |
 

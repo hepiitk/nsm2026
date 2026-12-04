@@ -1177,9 +1177,6 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
 }
 .legend--key li span { color: var(--slot-bar, var(--ember)); }
 
-/* "Talk titles are on the Speakers page" under the page title */
-.schedule-note { width: fit-content; max-width: 100%; }
-
 /* Resource links (slides, video) — used in the timetable and in Talk Materials */
 .res-link {
   display: inline-flex; align-items: center; gap: 0.35em;

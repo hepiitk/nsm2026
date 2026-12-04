@@ -6,9 +6,13 @@
   <title>Information · National Strings Meeting 2026 · IIT Kanpur</title>
   <meta name="description" content="Venue, cafés on campus, travel, accommodation and local organising committee of the National Strings Meeting 2026 at IIT Kanpur, 15–19 December 2026.">
   <meta name="theme-color" content="#f9f7f2">
-  <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <!-- Browser-tab icon: favicon.ico (next to this page) works in every
+       browser, the SVG is used where supported. ?v=2 makes browsers fetch
+       the icons again. These files must be in the repository too:
+       favicon.ico, assets/images/favicon.svg, assets/images/apple-touch-icon.png -->
+  <link rel="icon" href="favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="assets/images/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=2">
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -297,7 +301,7 @@
           <p class="mode">By air</p>
           <h3>Kanpur Airport</h3>
           <p class="distance">≈ 25 km · about 1 hour</p>
-          <p>Kanpur (Chakeri) Airport has flights from several major Indian cities, including Delhi, Mumbai, Bengaluru and Hyderabad.</p>
+          <p>Kanpur (Chakeri) Airport has flights from several major Indian cities, including Delhi, Mumbai, Bangalore and Hyderabad.</p>
         </li>
         <li class="travel-card">
           <p class="mode">By train</p>
@@ -324,33 +328,44 @@
 
   <!-- ===================================================================
        ACCOMMODATION AND STAY
+       Where each category of participant stays (organisers, 4 December
+       2026), then the contacts at the student halls (only here, not in
+       CONTACT). One <div> per hall, one <li> per person:
+         <div><dt>Hall-4</dt><dd><ul class="plain-list"><li>Name · <a href="tel:+919876543210">98765 43210</a></li></ul></dd></div>
        =================================================================== -->
   <section class="band" id="accommodation" aria-labelledby="stay-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow"><b>03</b> Accommodation</p>
         <h2 id="stay-title"><em>Stay</em></h2>
-        <p class="lead">How rooms are allotted to participants will be announced here.</p>
+        <p class="lead">All participants are accommodated on the IIT Kanpur campus. Where you stay depends on your category.</p>
       </div>
 
       <ul class="grid-cards grid-cards--fit">
         <li class="card">
-          <p class="card__kicker">On campus</p>
-          <h3>Visitors' Hostel</h3>
-          <p>IIT Kanpur's Visitors' Hostel offers secure accommodation on campus and is the most convenient place to stay.</p>
+          <p class="card__kicker">Faculty</p>
+          <h3>Visitors' Hostel 1 (VH-1)</h3>
+          <p>Faculty participants will be accommodated in Visitors' Hostel 1 (VH-1).</p>
           <p class="card__link"><a href="https://iitk.ac.in/vh/">Visitors' Hostel website</a></p>
         </li>
         <li class="card">
-          <p class="card__kicker">On campus</p>
-          <h3>Student hostels</h3>
-          <p><span class="tba">Details to be announced</span></p>
+          <p class="card__kicker">Postdocs</p>
+          <h3>VH-1 or VH-2</h3>
+          <p>Postdocs will be accommodated in Visitors' Hostel 1 (VH-1) or Visitors' Hostel 2 (VH-2). Individual accommodation details will be sent to each postdoc by email.</p>
+        </li>
+        <li class="card">
+          <p class="card__kicker">Students</p>
+          <h3>Hall-4, Hall-8 or Hall-11</h3>
+          <p>Student participants will be accommodated in Hall-4, Hall-8 and Hall-11. Individual hall allocations will be sent to each student by email.</p>
         </li>
       </ul>
 
-      <dl class="facts mt-6">
-        <div hidden><dt>Check-in</dt><dd><span class="tba">TBA</span></dd></div>
-        <div hidden><dt>Check-out</dt><dd><span class="tba">TBA</span></dd></div>
-        <div><dt>Meals</dt><dd><span class="tba">TBA</span></dd></div>
+      <h3 class="card__kicker mt-6" id="hall-contacts">Hostel contacts for students</h3>
+      <p class="table-note">For help with your room or on arrival, please contact the coordinators of your hall.</p>
+      <dl class="facts mt-4">
+        <div><dt>Hall-4</dt><dd><ul class="plain-list"><li>Astha · <a href="tel:+919956390174">99563 90174</a></li></ul></dd></div>
+        <div><dt>Hall-8</dt><dd><ul class="plain-list"><li>Kaushik · <a href="tel:+917029306952">70293 06952</a></li><li>Saswata · <a href="tel:+918101238324">81012 38324</a></li></ul></dd></div>
+        <div><dt>Hall-11</dt><dd><ul class="plain-list"><li>Shibam · <a href="tel:+917047669096">70476 69096</a></li><li>Sharang · <a href="tel:+916282447653">62824 47653</a></li></ul></dd></div>
       </dl>
     </div>
   </section>
@@ -395,8 +410,10 @@
              the other two already in CC (…?cc=address,address).
              To add another address, add one <li> per address, written twice (link and text):
              <li><a class="copy-email" href="mailto:name@iitk.ac.in">name@iitk.ac.in</a></li>
-             PHONE NUMBERS — replace the TBA mark with one <li> per number:
-             <ul class="plain-list"><li><a href="tel:+915122590000">0512-259-0000</a> (Name)</li></ul> -->
+             PHONE NUMBERS — one <li> per person, the number written twice
+             (link with +91 and no spaces, then as shown):
+             <li>Name · <a href="tel:+919876543210">98765 43210</a></li>
+             The hall contacts are in the Stay section above. -->
         <dl class="facts">
           <div><dt>E-mail</dt><dd>
             <ul class="email-list">
@@ -406,7 +423,7 @@
             </ul>
             <p class="table-note">Please write to nsm2026iitk@proton.me, with a CC to the other two addresses.</p>
           </dd></div>
-          <div><dt>Phone</dt><dd><span class="tba">TBA</span></dd></div>
+          <div><dt>Phone</dt><dd><ul class="plain-list"><li>Adil · <a href="tel:+917547950035">75479 50035</a></li><li>Pushkar · <a href="tel:+918009123746">80091 23746</a></li></ul></dd></div>
           <div><dt>Post</dt><dd>Department of Physics<br>Indian Institute of Technology Kanpur<br>Kalyanpur, Kanpur 208016<br>Uttar Pradesh, India</dd></div>
         </dl>
       </div>
