@@ -132,6 +132,9 @@
       <p class="eyebrow">NSM 2026 · <b>Schedule</b></p>
       <h1>The <em>schedule</em></h1>
       <p class="lead">Talks, sessions and breaks, day by day, from 15 to 19 December 2026. All times are Indian Standard Time (IST).</p>
+      <!-- NOTICE: the public lecture on Day 3; the link goes to its poster below.
+           Delete this line after the lecture. -->
+      <p class="callout page-note mt-5"><b>Public lecture:</b> Gravity from Strings and Strings from Gravity: Ashoke Sen, Thursday 17 December at 17:00, Lecture Hall 20 (L-20). <a href="#public-talk">Details and poster</a></p>
       <!-- When a PDF of the schedule exists, put it in assets/docs/ and remove the comment marks around this line:
       <p class="mt-5"><a class="btn" href="assets/docs/nsm2026-schedule.pdf">Download the schedule (PDF)</a></p>
       -->
@@ -187,7 +190,10 @@
            <div class="slot__body"><svg class="slot__icon" aria-hidden="true" focusable="false"><use href="#icon-tea"/></svg><p class="slot__title">Tea break</p></div>
            The height of each row follows its time by itself (js/main.js,
            section 10): 60 minutes is twice as tall as 30. A row without
-           an end time ("From 17:30") is as tall as a 30-minute talk.
+           an end time ("From 17:30") is as tall as a 30-minute talk. Free
+           time between two rows shows as an empty space of the same
+           proportion; when a change of venue is written there
+           (<li class="slot-venue">, as on Day 3), it fills that space.
            Talk titles and affiliations are NOT written here; titles go on
            the Speakers page.
 
@@ -204,7 +210,7 @@
                </ul>
 
            Source: the schedule PDF (v5), with the organisers' corrections
-           of 26 November 2026.
+           of 26 November, 4 December and 9 December 2026.
            ================================================================= -->
 
       <!-- ============================ DAY 1 ============================ -->
@@ -464,27 +470,44 @@
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
             <div><p class="slot__title">Pratik Das</p></div>
           </li>
-          <li class="slot slot--break">
-            <p class="slot__time">16:00–16:30</p>
-            <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
-            <div class="slot__body"><svg class="slot__icon" aria-hidden="true" focusable="false"><use href="#icon-tea"/></svg><p class="slot__title">Tea break</p></div>
-          </li>
           <li class="slot slot--talk slot--faculty">
-            <p class="slot__time">16:30–17:00</p>
+            <p class="slot__time">16:00–16:30</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
             <div><p class="slot__title">Koushik Ray</p></div>
           </li>
+          <!-- CHANGE OF VENUE: high tea and the public lecture are in Lecture Hall 20
+               (L-20). The line below names it like the venue of a day, with a link
+               to Google Maps directions (the same place as L-18). It fills the
+               free time 16:30–16:45, at the same scale as the rows (js/main.js,
+               section 10). slot--set-apart leaves a little more space above the
+               public lecture. -->
+          <li class="slot-venue"><p class="day__meta">From 16:45 · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=26.5108868,80.2341719">Lecture Hall 20 (L-20)</a></p></li>
           <li class="slot slot--break">
-            <p class="slot__time">17:00–17:15</p>
+            <p class="slot__time">16:45–17:00</p>
             <p class="slot__kind"><span aria-hidden="true">○</span>Break</p>
             <div class="slot__body"><svg class="slot__icon" aria-hidden="true" focusable="false"><use href="#icon-teapot"/></svg><p class="slot__title">High tea</p></div>
           </li>
-          <li class="slot slot--social">
-            <p class="slot__time">From 17:15</p>
+          <li class="slot slot--social slot--set-apart">
+            <p class="slot__time">From 17:00</p>
             <p class="slot__kind"><span aria-hidden="true">☆</span>Event</p>
-            <div><p class="slot__title">Public talk</p><p class="slot__who">Ashoke Sen</p></div>
+            <div><p class="slot__title">Public lecture</p><p class="slot__who">Ashoke Sen</p></div>
           </li>
         </ol>
+
+        <!-- PUBLIC LECTURE POSTER (Day 3; the notice at the top of the page links here). The picture is
+             assets/images/public-talk-poster.jpg (640 px wide, made from the
+             organisers' PDF); the PDF itself is assets/docs/public-talk-poster.pdf.
+             A click on the poster or on the link opens the PDF in a new tab. -->
+        <figure class="day-feature" id="public-talk">
+          <a class="day-feature__poster" href="assets/docs/public-talk-poster.pdf" tabindex="-1" aria-hidden="true"><img src="assets/images/public-talk-poster.jpg" width="640" height="905" alt="" loading="lazy" decoding="async"></a>
+          <figcaption class="day-feature__text">
+            <p class="day-feature__kicker">Public lecture · IIT Kanpur Institute Lecture</p>
+            <p class="day-feature__title">Ashoke Sen</p>
+            <p>Thursday 17 December 2026, 17:00<br>Lecture Hall 20 (L-20), Lecture Hall Complex</p>
+            <p>All are cordially invited to attend.</p>
+            <p class="day-feature__link"><a href="assets/docs/public-talk-poster.pdf">Poster (PDF)</a></p>
+          </figcaption>
+        </figure>
       </section>
 
       <!-- ============================ DAY 4 ============================ -->

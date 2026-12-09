@@ -397,19 +397,37 @@
      height") turns the minutes into the height, so a 60-minute talk is
      twice as tall as a 30-minute one. A row without an end time
      ("From 17:15") counts as 30 minutes, the length of a talk.
-     Nothing to edit here: change the time in schedule.html and the
-     height follows. */
+     Free time between two rows (one ends at 16:30, the next starts at
+     16:45) becomes an empty space of the same proportion above the
+     later row; if a change of venue (<li class="slot-venue">) stands
+     just before that row, the venue line takes that space instead. Nothing to edit here: change the time in schedule.html
+     and the height follows. */
   (function () {
     var OPEN_ENDED = 30;
-    var rows = document.querySelectorAll(".timetable > .slot");
-    for (var i = 0; i < rows.length; i++) {
-      var time = rows[i].querySelector(".slot__time");
-      if (!time) continue;
-      var t = time.textContent;
-      var span = t.match(/(\d{1,2})[:.](\d{2})\s*[–—-]\s*(\d{1,2})[:.](\d{2})/);
-      var minutes = span ? (span[3] * 60 + +span[4]) - (span[1] * 60 + +span[2])
-                         : (/\d{1,2}[:.]\d{2}/.test(t) ? OPEN_ENDED : 0);
-      if (minutes > 0) rows[i].style.setProperty("--minutes", minutes);
+    var lists = document.querySelectorAll(".timetable");
+    for (var l = 0; l < lists.length; l++) {
+      var rows = lists[l].querySelectorAll(":scope > .slot");
+      var lastEnd = null;   /* end of the previous row, in minutes after midnight */
+      for (var i = 0; i < rows.length; i++) {
+        var time = rows[i].querySelector(".slot__time");
+        if (!time) continue;
+        var t = time.textContent;
+        var span = t.match(/(\d{1,2})[:.](\d{2})\s*[–—-]\s*(\d{1,2})[:.](\d{2})/);
+        var from = t.match(/(\d{1,2})[:.](\d{2})/);
+        var start = from ? from[1] * 60 + +from[2] : null;
+        var minutes = span ? (span[3] * 60 + +span[4]) - start : (from ? OPEN_ENDED : 0);
+        if (minutes > 0) rows[i].style.setProperty("--minutes", minutes);
+        if (lastEnd !== null && start !== null && start > lastEnd) {
+          var before = rows[i].previousElementSibling;
+          if (before && before.classList.contains("slot-venue")) {
+            before.style.setProperty("--gap-before", start - lastEnd);
+          } else {
+            rows[i].style.setProperty("--gap-before", start - lastEnd);
+            rows[i].classList.add("slot--after-gap");
+          }
+        }
+        lastEnd = span ? span[3] * 60 + +span[4] : null;
+      }
     }
   })();
 

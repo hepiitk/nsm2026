@@ -1104,7 +1104,7 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
 .slot__title { font-family: var(--font-text); font-size: 1.12rem; line-height: 1.4; color: var(--ink-hi); }
 .slot__who { margin-top: 2px; font-family: var(--font-ui); font-size: 0.92rem; color: var(--ink-mid); }
 .slot__who .affil { color: var(--ink-low); }
-.slot__where { font-family: var(--font-ui); font-size: 0.85rem; color: var(--ink-low); }
+.slot__where { margin-top: 2px; font-family: var(--font-ui); font-size: 0.85rem; color: var(--ink-low); }
 .slot__res { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); list-style: none; }
 .slot--break .slot__title, .slot--social .slot__title { font-style: italic; color: var(--ink-mid); }
 .slot--break { background: linear-gradient(90deg, transparent, rgba(242, 238, 228, 0.7), transparent); }
@@ -1158,6 +1158,32 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
 .timetable { --per-minute: 0.21rem; }
 .timetable > .slot[class*="slot--"] { min-height: max(0px, calc(var(--minutes, 0) * var(--per-minute) - 0.4rem)); }
 @media (max-width: 759.98px) { .timetable { --per-minute: 0.25rem; } }
+/* A change of venue inside a day (Day 3: high tea and the public talk in
+   L-20): written like the venue of a day, with a thin rule under it. It
+   takes the height of the free time before the next row (--gap-before,
+   set by js/main.js), so the timetable keeps its scale. */
+.timetable > .slot-venue {
+  display: flex; align-items: flex-end; justify-content: flex-end;
+  min-height: max(1.6rem, calc(var(--gap-before, 0) * var(--per-minute) - 0.4rem));
+  margin-top: 0.4rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--ink-hi);
+}
+@media (max-width: 759.98px) { .timetable > .slot-venue { justify-content: flex-start; } }
+
+/* A row set a little apart from the one above it (the public talk on
+   Day 3, after high tea): 1.2 rem of space instead of 0.4 rem. */
+.timetable > .slot.slot--set-apart { margin-top: 1.2rem; }
+
+/* Free time between two rows (js/main.js marks the later row with
+   slot--after-gap and --gap-before, in minutes): an empty space of the
+   same proportion, drawn as a faint dashed outline. */
+.timetable > .slot.slot--after-gap { position: relative; margin-top: calc(var(--gap-before) * var(--per-minute) + 0.4rem); }
+.timetable > .slot.slot--after-gap::before {
+  content: ""; position: absolute; left: 0; right: 0;
+  top: calc(-1 * var(--gap-before) * var(--per-minute));
+  height: calc(var(--gap-before) * var(--per-minute) - 0.4rem);
+  border: 1px dashed var(--rule-strong); border-radius: var(--radius);
+  pointer-events: none;
+}
 
 /* Drawings in the rows that are not talks (tea, lunch, events …), at the
    bottom right of the row. They are <symbol>s at the top of schedule.html,
@@ -1181,6 +1207,30 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
   .timetable > .slot:has(.slot__icon) { padding-right: 4rem; }
   .slot__icon { --icon: min(2.9rem, calc(var(--row) - 0.6rem)); right: 0.85rem; }
 }
+
+/* A short notice under a page's introduction (the public lecture on the
+   Schedule page): as wide as its text, not the whole column. */
+.page-note { width: fit-content; max-width: 100%; }
+
+/* A feature under a day's timetable: the public-lecture poster on Day 3.
+   Poster on the left (16 rem wide, A4 shape), text on the right; on
+   phones the poster comes first, at most 17 rem wide, centred. */
+.day-feature {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); align-items: start;
+  margin: var(--sp-5) 0 0; padding: clamp(1rem, 2.5vw, 1.5rem);
+  scroll-margin-top: calc(var(--header-h) + 64px);   /* a link to #public-talk stops below the sticky bars */
+  background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--rule-strong);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+@media (min-width: 640px) { .day-feature { grid-template-columns: 16rem minmax(0, 1fr); } }
+.day-feature__poster { display: block; justify-self: center; width: min(100%, 17rem); }
+@media (min-width: 640px) { .day-feature__poster { width: 100%; } }
+.day-feature__poster img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 2px; box-shadow: var(--shadow-2); }
+.day-feature__text { font-family: var(--font-ui); font-size: 0.98rem; line-height: 1.55; color: var(--ink); }
+.day-feature__text p + p { margin-top: var(--sp-3); }
+.day-feature__kicker { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ember); }
+.day-feature__text .day-feature__title { margin-top: var(--sp-2); font-family: var(--font-display); font-size: var(--step-2); line-height: 1.2; color: var(--ink-hi); }
+.day-feature__link { font-weight: 500; }
 
 /* The colour key under the page title */
 .legend--key { gap: var(--sp-2); }
