@@ -134,7 +134,7 @@
       <p class="lead">Talks, sessions and breaks, day by day, from 15 to 19 December 2026. All times are Indian Standard Time (IST).</p>
       <!-- NOTICE: the public lecture on Day 3; the link goes to its poster below.
            Delete this line after the lecture. -->
-      <p class="callout page-note mt-5"><b>Public lecture:</b> Gravity from Strings and Strings from Gravity: Ashoke Sen, Thursday 17 December at 17:00, Lecture Hall 20 (L-20). <a href="#public-talk">Details and poster</a></p>
+      <p class="callout page-note mt-5"><b>Public lecture:</b> <i>Gravity from Strings and Strings from Gravity</i> by Ashoke Sen, Thursday 17 December at 17:00, Lecture Hall 20 (L-20). <a href="#public-talk">Details and poster</a></p>
       <!-- When a PDF of the schedule exists, put it in assets/docs/ and remove the comment marks around this line:
       <p class="mt-5"><a class="btn" href="assets/docs/nsm2026-schedule.pdf">Download the schedule (PDF)</a></p>
       -->
@@ -194,6 +194,8 @@
            time between two rows shows as an empty space of the same
            proportion; when a change of venue is written there
            (<li class="slot-venue">, as on Day 3), it fills that space.
+           To show a row right after the one above it, without that space,
+           add slot--no-gap to its classes (the conference dinner on Day 2).
            Talk titles and affiliations are NOT written here; titles go on
            the Speakers page.
 
@@ -375,8 +377,10 @@
             <p class="slot__kind"><span aria-hidden="true">☆</span>Event</p>
             <div><p class="slot__title">Special event</p></div>
           </li>
-          <li class="slot slot--social">
-            <p class="slot__time">From 19:00</p>
+          <!-- slot--no-gap: shown right after the special event, without the
+               empty space for 18:00–19:00 (the times stay as written) -->
+          <li class="slot slot--social slot--no-gap">
+            <p class="slot__time">From 19:30</p>
             <p class="slot__kind"><span aria-hidden="true">☆</span>Event</p>
             <div class="slot__body"><svg class="slot__icon" aria-hidden="true" focusable="false"><use href="#icon-dinner"/></svg><p class="slot__title">Conference dinner</p></div>
           </li>
@@ -502,7 +506,8 @@
           <a class="day-feature__poster" href="assets/docs/public-talk-poster.pdf" tabindex="-1" aria-hidden="true"><img src="assets/images/public-talk-poster.jpg" width="640" height="905" alt="" loading="lazy" decoding="async"></a>
           <figcaption class="day-feature__text">
             <p class="day-feature__kicker">Public lecture · IIT Kanpur Institute Lecture</p>
-            <p class="day-feature__title">Ashoke Sen</p>
+            <p class="day-feature__title">Gravity from Strings and Strings from Gravity</p>
+            <p class="day-feature__who">Ashoke Sen</p>
             <p>Thursday 17 December 2026, 17:00<br>Lecture Hall 20 (L-20), Lecture Hall Complex</p>
             <p>All are cordially invited to attend.</p>
             <p class="day-feature__link"><a href="assets/docs/public-talk-poster.pdf">Poster (PDF)</a></p>

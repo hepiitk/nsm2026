@@ -399,11 +399,14 @@
      ("From 17:15") counts as 30 minutes, the length of a talk.
      Free time between two rows (one ends at 16:30, the next starts at
      16:45) becomes an empty space of the same proportion above the
-     later row; if a change of venue (<li class="slot-venue">) stands
-     just before that row, the venue line takes that space instead. Nothing to edit here: change the time in schedule.html
+     later row, with its times written in it like those of a row (e.g.
+     18:00–19:00); if a change of venue (<li class="slot-venue">) stands
+     just before that row, the venue line takes that space instead. A row
+     with the class slot--no-gap is shown right after the one above it. Nothing to edit here: change the time in schedule.html
      and the height follows. */
   (function () {
     var OPEN_ENDED = 30;
+    var clock = function (m) { var h = Math.floor(m / 60), n = m % 60; return (h < 10 ? "0" : "") + h + ":" + (n < 10 ? "0" : "") + n; };
     var lists = document.querySelectorAll(".timetable");
     for (var l = 0; l < lists.length; l++) {
       var rows = lists[l].querySelectorAll(":scope > .slot");
@@ -417,12 +420,13 @@
         var start = from ? from[1] * 60 + +from[2] : null;
         var minutes = span ? (span[3] * 60 + +span[4]) - start : (from ? OPEN_ENDED : 0);
         if (minutes > 0) rows[i].style.setProperty("--minutes", minutes);
-        if (lastEnd !== null && start !== null && start > lastEnd) {
+        if (lastEnd !== null && start !== null && start > lastEnd && !rows[i].classList.contains("slot--no-gap")) {
           var before = rows[i].previousElementSibling;
           if (before && before.classList.contains("slot-venue")) {
             before.style.setProperty("--gap-before", start - lastEnd);
           } else {
             rows[i].style.setProperty("--gap-before", start - lastEnd);
+            rows[i].setAttribute("data-gap", clock(lastEnd) + "–" + clock(start));   /* shown in the empty space */
             rows[i].classList.add("slot--after-gap");
           }
         }
