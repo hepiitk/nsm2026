@@ -378,11 +378,11 @@
             <div><p class="slot__title">Special event</p></div>
           </li>
           <!-- slot--no-gap: shown right after the special event, without the
-               empty space for 18:00–19:00 (the times stay as written) -->
+               empty space for the free time before it (the times stay as written) -->
           <li class="slot slot--social slot--no-gap">
             <p class="slot__time">From 19:30</p>
             <p class="slot__kind"><span aria-hidden="true">☆</span>Event</p>
-            <div class="slot__body"><svg class="slot__icon" aria-hidden="true" focusable="false"><use href="#icon-dinner"/></svg><p class="slot__title">Conference dinner</p></div>
+            <div class="slot__body"><svg class="slot__icon" aria-hidden="true" focusable="false"><use href="#icon-dinner"/></svg><div><p class="slot__title">Conference dinner</p><p class="slot__where">Outreach Auditorium Lawn</p></div></div>
           </li>
         </ol>
       </section>
@@ -618,7 +618,7 @@
             <div><p class="slot__title">Parashar Chatterjee</p></div>
           </li>
           <li class="slot slot--discussion">
-            <p class="slot__time">From 17:00</p>
+            <p class="slot__time">17:00–17:30</p>
             <p class="slot__kind"><span aria-hidden="true">◎</span>Discussion</p>
             <div class="slot__body"><svg class="slot__icon" aria-hidden="true" focusable="false"><use href="#icon-discussion"/></svg><div><p class="slot__title">Research in the age of AI</p><p class="slot__who">Led by Alok Laddha</p></div></div>
           </li>
@@ -822,6 +822,7 @@
         <ul class="footer__list">
           <li><a href="https://www.iitk.ac.in/">IIT Kanpur</a></li>
           <li><a href="https://www.iitk.ac.in/phy/">Department of Physics, IIT Kanpur</a></li>
+          <li><a href="https://hepiitk.github.io">High Energy Physics, IIT Kanpur</a></li>
           <li><a href="https://www.iitk.ac.in/visitors">Plan your visit to IIT Kanpur</a></li>
         </ul>
       </div>
@@ -838,5 +839,7 @@
 <script src="assets/vendor/katex/katex.min.js" defer></script>
 <script src="assets/vendor/katex/auto-render.min.js" defer></script>
 <script src="js/main.js" defer></script>
+<!-- Cloudflare Web Analytics (visit counts; no cookies). The same line is on every page. -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "105c794566d0415baa018de40badc84c"}'></script>
 </body>
 </html>
