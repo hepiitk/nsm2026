@@ -1007,9 +1007,11 @@ a.sponsor:hover { border-color: var(--ember); box-shadow: var(--shadow-2); }
 .speaker-groups .reg-section__head { padding-bottom: 0; margin-bottom: var(--sp-3); border-bottom: 0; }
 /* the group headings: a step above the names in the list, well below the page title */
 .speaker-groups .reg-section__head h2 { font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.55rem); font-weight: 500; letter-spacing: 0.005em; }
-.speaker-table--talks th:first-child { width: 31%; }
-.speaker-table--talks td:nth-child(2) { width: 33%; }
-.speaker-table--talks .speaker-table__title { color: var(--ink-hi); }
+.speaker-table--talks th:first-child { width: 25%; }
+.speaker-table--talks td:nth-child(2) { width: 27%; }
+/* talk titles: in the text serif, a little smaller than the names; a title
+   not yet known keeps its TBA mark */
+.speaker-table--talks .speaker-table__title { font-family: var(--font-text); font-size: 1.02rem; line-height: 1.4; color: var(--ink-hi); }
 .speaker-table .tba { color: var(--ink-low); background: transparent; border-color: var(--rule-control); }
 @media (max-width: 600px) {
   .speaker-table--talks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -1124,7 +1126,7 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
 .slot--lunch, .key--lunch     { --slot-bg: #f6ecd2; --slot-bar: #a77d22; --slot-icon: #95701a; }   /* lunch: wheat */
 
 .timetable > .slot[class*="slot--"] {
-  margin-top: 0.4rem; padding: 0.55rem 1.1rem 0.55rem 1rem;   /* rows get their height from their length (below) */
+  margin-top: 0.4rem; padding: 0.45rem 1.1rem 0.45rem 1rem;   /* rows get their height from their length (below) */
   background: var(--slot-bg, var(--card));
   border-bottom: 0; border-left: 3px solid var(--slot-bar, var(--rule-strong));
   border-radius: 0 var(--radius) var(--radius) 0;
@@ -1138,6 +1140,8 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
 .timetable > .slot--break[class*="slot--"] { background: var(--slot-bg); }   /* replaces the faded band above */
 .timetable > .slot--break .slot__title { font-style: italic; color: var(--ink); }
 .timetable > .slot--review .slot__title { font-weight: 500; }
+/* The talk title under the speaker's name (from the organisers' list of talks) */
+.slot__talk { margin-top: 0.1rem; font-family: var(--font-ui); font-size: 0.9rem; line-height: 1.35; color: var(--ink-mid); }
 @media (min-width: 760px) {
   .timetable > .slot[class*="slot--"] { grid-template-columns: calc(8.5rem - 1rem) 8rem minmax(0, 1fr); }
 }
@@ -1148,16 +1152,19 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
   .timetable > .slot[class*="slot--"] .slot__kind { font-size: 0.66rem; line-height: 1.35; }
   .timetable > .slot[class*="slot--"] .slot__title { font-size: 1.02rem; line-height: 1.3; }
   .timetable > .slot[class*="slot--"] .slot__who { margin-top: 0; font-size: 0.86rem; }
+  .timetable > .slot[class*="slot--"] .slot__talk { font-size: 0.84rem; line-height: 1.3; }
 }
 
 /* Row height: in proportion to the length of the slot. js/main.js
    (section 10) writes the length in minutes on each row as --minutes,
    from its time; a row without an end time counts as 30 minutes.
    --per-minute is the height of one minute, the gap between rows
-   included (taller on phones, where a row has two lines). */
-.timetable { --per-minute: 0.21rem; }
+   included: enough for a 15-minute talk to show the name and a one-line
+   talk title. On phones a title that needs two or three lines makes its
+   row a little taller than its share of time. */
+.timetable { --per-minute: 0.275rem; }
 .timetable > .slot[class*="slot--"] { min-height: max(0px, calc(var(--minutes, 0) * var(--per-minute) - 0.4rem)); }
-@media (max-width: 759.98px) { .timetable { --per-minute: 0.25rem; } }
+@media (max-width: 759.98px) { .timetable { --per-minute: 0.32rem; } }
 /* A change of venue inside a day (Day 3: high tea and the public talk in
    L-20): written like the venue of a day, with a thin rule under it. It
    takes the height of the free time before the next row (--gap-before,
@@ -1178,12 +1185,15 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
    same proportion, drawn as a faint dashed outline. */
 .timetable > .slot.slot--after-gap { position: relative; margin-top: calc(var(--gap-before) * var(--per-minute) + 0.4rem); }
 .timetable > .slot.slot--after-gap::before {
-  content: ""; position: absolute; left: 0; right: 0;
+  content: attr(data-gap); position: absolute; left: -3px; right: 0;   /* -3px: from the outer edge of the row's coloured bar */
   top: calc(-1 * var(--gap-before) * var(--per-minute));
   height: calc(var(--gap-before) * var(--per-minute) - 0.4rem);
+  box-sizing: border-box; padding: 0.55rem 1rem 0 calc(1rem + 2px);   /* the times line up with those of the rows */
+  font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.3; color: var(--ink-low);
   border: 1px dashed var(--rule-strong); border-radius: var(--radius);
   pointer-events: none;
 }
+@media (max-width: 759.98px) { .timetable > .slot.slot--after-gap::before { padding: 0.4rem 0.85rem 0 calc(0.85rem + 2px); font-size: 0.8rem; } }
 
 /* Drawings in the rows that are not talks (tea, lunch, events …), at the
    bottom right of the row. They are <symbol>s at the top of schedule.html,
@@ -1230,6 +1240,7 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
 .day-feature__text p + p { margin-top: var(--sp-3); }
 .day-feature__kicker { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ember); }
 .day-feature__text .day-feature__title { margin-top: var(--sp-2); font-family: var(--font-display); font-size: var(--step-2); line-height: 1.2; color: var(--ink-hi); }
+.day-feature__text .day-feature__who { margin-top: var(--sp-1); font-family: var(--font-text); font-size: 1.12rem; color: var(--ink-hi); }
 .day-feature__link { font-weight: 500; }
 
 /* The colour key under the page title */
