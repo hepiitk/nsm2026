@@ -1142,6 +1142,10 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
 .timetable > .slot--review .slot__title { font-weight: 500; }
 /* The talk title under the speaker's name (from the organisers' list of talks) */
 .slot__talk { margin-top: 0.1rem; font-family: var(--font-ui); font-size: 0.9rem; line-height: 1.35; color: var(--ink-mid); }
+/* a small label before it, like "Talk title:" on the Speakers page (phones) */
+.slot__talk::before {
+  content: "Talk title: "; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-low);
+}
 @media (min-width: 760px) {
   .timetable > .slot[class*="slot--"] { grid-template-columns: calc(8.5rem - 1rem) 8rem minmax(0, 1fr); }
 }
