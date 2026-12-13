@@ -196,14 +196,16 @@
            (<li class="slot-venue">, as on Day 3), it fills that space.
            To show a row right after the one above it, without that space,
            add slot--no-gap to its classes (the conference dinner on Day 2).
-           Talk titles and affiliations are NOT written here; titles go on
-           the Speakers page.
+           Affiliations are NOT written here. A talk's title goes under the
+           speaker's name in <p class="slot__talk"> (copy it from the Speakers
+           page, where the same title is written); leave it out while the
+           title is not known.
 
            TEMPLATE for one talk (copy, paste, edit):
            <li class="slot slot--talk slot--faculty">
              <p class="slot__time">09:30–10:00</p>
              <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
-             <div><p class="slot__title">Speaker Name</p></div>
+             <div><p class="slot__title">Speaker Name</p><p class="slot__talk">Title of the talk</p></div>
            </li>
            Slides or a recording can be added under .slot__title:
                <ul class="slot__res">
@@ -235,7 +237,7 @@
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">10:30–11:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
-            <div><p class="slot__title">Roji Pius</p></div>
+            <div><p class="slot__title">Roji Pius</p><p class="slot__talk">A Non-Perturbative Definition of Flat-Space Quantum Gravity</p></div>
           </li>
           <li class="slot slot--break">
             <p class="slot__time">11:00–11:30</p>
@@ -245,7 +247,7 @@
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">11:30–12:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
-            <div><p class="slot__title">Sucheta Majumdar</p></div>
+            <div><p class="slot__title">Sucheta Majumdar</p><p class="slot__talk">Carroll Double Copy</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">12:00–12:15</p>
@@ -255,7 +257,7 @@
           <li class="slot slot--talk slot--short">
             <p class="slot__time">12:15–12:30</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Rhitaparna Pal</p></div>
+            <div><p class="slot__title">Rhitaparna Pal</p><p class="slot__talk">Conformally mapping HKLL to flat space</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">12:30–12:45</p>
@@ -280,17 +282,17 @@
           <li class="slot slot--talk slot--short">
             <p class="slot__time">15:00–15:15</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Pradipta Sankar Pathak</p></div>
+            <div><p class="slot__title">Pradipta Sankar Pathak</p><p class="slot__talk">A Smooth Horizon from Horizonless States</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">15:15–15:30</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Arpit Das</p></div>
+            <div><p class="slot__title">Arpit Das</p><p class="slot__talk">Unlocking the Wronskian Tower: A Simplification of the Holomorphic Modular Bootstrap</p></div>
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">15:30–16:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
-            <div><p class="slot__title">Suddhasattwa Brahma</p></div>
+            <div><p class="slot__title">Suddhasattwa Brahma</p><p class="slot__talk">Emergent geometry from quantum mechanical matrix models</p></div>
           </li>
           <li class="slot slot--break">
             <p class="slot__time">16:00–16:30</p>
@@ -305,7 +307,7 @@
           <li class="slot slot--talk slot--short">
             <p class="slot__time">17:00–17:15</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Arundhati Goldar</p></div>
+            <div><p class="slot__title">Arundhati Goldar</p><p class="slot__talk">Holographic One-Point Functions and Geodesics in SdS₃</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">17:15–17:30</p>
@@ -325,12 +327,12 @@
           <li class="slot slot--review">
             <p class="slot__time">09:30–10:30</p>
             <p class="slot__kind"><span aria-hidden="true">◇</span>Review talk</p>
-            <div><p class="slot__title">Rajesh Gopakumar</p></div>
+            <div><p class="slot__title">Rajesh Gopakumar</p><p class="slot__talk">Open-Closed-Open Triality: A Survey</p></div>
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">10:30–11:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
-            <div><p class="slot__title">Suresh Govindarajan</p></div>
+            <div><p class="slot__title">Suresh Govindarajan</p><p class="slot__talk">Braiding Matrices and Knot Invariants from the cyclotomic conjecture</p></div>
           </li>
           <li class="slot slot--break">
             <p class="slot__time">11:00–11:30</p>
@@ -340,12 +342,12 @@
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">11:30–12:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
-            <div><p class="slot__title">Parijat Dey</p></div>
+            <div><p class="slot__title">Parijat Dey</p><p class="slot__talk">Disorder in long range Ising model</p></div>
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">12:00–12:30</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
-            <div><p class="slot__title">Suvankar Dutta</p></div>
+            <div><p class="slot__title">Suvankar Dutta</p><p class="slot__talk">The Microscopic Structure of Link Entanglement at Large N</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">12:30–12:45</p>
@@ -355,7 +357,7 @@
           <li class="slot slot--talk slot--short">
             <p class="slot__time">12:45–13:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Vivek Singh</p></div>
+            <div><p class="slot__title">Vivek Singh</p><p class="slot__talk">A semiclassical Hilbert space for random matrix theory</p></div>
           </li>
           <li class="slot slot--break slot--lunch">
             <p class="slot__time">13:00–14:30</p>
@@ -402,7 +404,7 @@
           <li class="slot slot--talk slot--short">
             <p class="slot__time">10:00–10:15</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Baishali Roy</p></div>
+            <div><p class="slot__title">Baishali Roy</p><p class="slot__talk">Subdimensional Disorder at Criticality</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">10:15–10:30</p>
@@ -422,7 +424,7 @@
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">11:30–12:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
-            <div><p class="slot__title">Alok Laddha</p></div>
+            <div><p class="slot__title">Alok Laddha</p><p class="slot__talk">Renormalization and effective S matrix</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">12:00–12:15</p>
@@ -432,17 +434,17 @@
           <li class="slot slot--talk slot--short">
             <p class="slot__time">12:15–12:30</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Abhik Bhattacharjee</p></div>
+            <div><p class="slot__title">Abhik Bhattacharjee</p><p class="slot__talk">A heterotic QCD axion after moduli stabilization: what it costs</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">12:30–12:45</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Avik Chakraborty</p></div>
+            <div><p class="slot__title">Avik Chakraborty</p><p class="slot__talk">Spectrum of a 2D QFT analogue of the SYK model</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">12:45–13:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Vaibhav</p></div>
+            <div><p class="slot__title">Vaibhav</p><p class="slot__talk">Geodesics from Quantum Field Theory</p></div>
           </li>
           <li class="slot slot--break slot--lunch">
             <p class="slot__time">13:00–14:30</p>
@@ -467,12 +469,12 @@
           <li class="slot slot--talk slot--short">
             <p class="slot__time">15:30–15:45</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Harsh</p></div>
+            <div><p class="slot__title">Harsh</p><p class="slot__talk">Linearised Gravitational Waves in de Sitter Spacetime</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">15:45–16:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Pratik Das</p></div>
+            <div><p class="slot__title">Pratik Das</p><p class="slot__talk">Dynamical entropy and thermodynamics of causal diamonds</p></div>
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">16:00–16:30</p>
@@ -530,17 +532,17 @@
           <li class="slot slot--talk slot--short">
             <p class="slot__time">10:00–10:15</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Aditya Hebbar</p></div>
+            <div><p class="slot__title">Aditya Hebbar</p><p class="slot__talk">S-matrix bounds from the conformal bootstrap</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">10:15–10:30</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Akashdeep Roy</p></div>
+            <div><p class="slot__title">Akashdeep Roy</p><p class="slot__talk">dS/CFT Holography including Fermionic Fields</p></div>
           </li>
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">10:30–11:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
-            <div><p class="slot__title">Suman Kundu</p></div>
+            <div><p class="slot__title">Suman Kundu</p><p class="slot__talk">A string theory for 2D Yang-Mills (with comments on finite&nbsp;λ)</p></div>
           </li>
           <li class="slot slot--break">
             <p class="slot__time">11:00–11:30</p>
@@ -550,7 +552,7 @@
           <li class="slot slot--talk slot--short">
             <p class="slot__time">11:30–11:45</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Sanhita Parihar</p></div>
+            <div><p class="slot__title">Sanhita Parihar</p><p class="slot__talk">Holographic timelike complexity for de Sitter</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">11:45–12:00</p>
@@ -570,7 +572,7 @@
           <li class="slot slot--talk slot--short">
             <p class="slot__time">12:45–13:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Indranil Dey</p></div>
+            <div><p class="slot__title">Indranil Dey</p><p class="slot__talk">Discrete Symmetry Resolved Spectral Universality at Large Spin</p></div>
           </li>
           <li class="slot slot--break slot--lunch">
             <p class="slot__time">13:00–14:30</p>
@@ -580,12 +582,12 @@
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">14:30–15:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
-            <div><p class="slot__title">Sridip Pal</p></div>
+            <div><p class="slot__title">Sridip Pal</p><p class="slot__talk">Liberation in the Heavy Limit</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">15:00–15:15</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Sitender Kashyap</p></div>
+            <div><p class="slot__title">Sitender Kashyap</p><p class="slot__talk">A field-inspired derivation of open string amplitudes</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">15:15–15:30</p>
@@ -649,7 +651,7 @@
           <li class="slot slot--talk slot--short">
             <p class="slot__time">10:45–11:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Somnath Porey</p></div>
+            <div><p class="slot__title">Somnath Porey</p><p class="slot__talk">Intertwiners, Intratwiners and Coherence in AdS3/CFT2</p></div>
           </li>
           <li class="slot slot--break">
             <p class="slot__time">11:00–11:30</p>
@@ -659,12 +661,12 @@
           <li class="slot slot--talk slot--faculty">
             <p class="slot__time">11:30–12:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Talk</p>
-            <div><p class="slot__title">Subramanya Hegde</p></div>
+            <div><p class="slot__title">Subramanya Hegde</p><p class="slot__talk">Deformed Amplituhedra and Interpolating Anomalous Dimensions on the Coulomb Branch</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">12:00–12:15</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Jagannath Santara</p></div>
+            <div><p class="slot__title">Jagannath Santara</p><p class="slot__talk">Bootstrapping Haagerup Symmetries</p></div>
           </li>
           <li class="slot slot--talk slot--short">
             <p class="slot__time">12:15–12:30</p>
@@ -679,7 +681,7 @@
           <li class="slot slot--talk slot--short">
             <p class="slot__time">12:45–13:00</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Tanmoy Sengupta</p></div>
+            <div><p class="slot__title">Tanmoy Sengupta</p><p class="slot__talk">Modular properties of correlators in generalised Gibbs ensembles</p></div>
           </li>
           <li class="slot slot--break slot--lunch">
             <p class="slot__time">13:00–14:30</p>
@@ -714,7 +716,7 @@
           <li class="slot slot--talk slot--short">
             <p class="slot__time">16:00–16:15</p>
             <p class="slot__kind"><span aria-hidden="true">△</span>Short talk</p>
-            <div><p class="slot__title">Waheed Ahmad Dar</p></div>
+            <div><p class="slot__title">Waheed Ahmad Dar</p><p class="slot__talk">Asymptotic algebras and holography of information in CGHS model</p></div>
           </li>
           <li class="slot slot--break">
             <p class="slot__time">16:15–16:45</p>
