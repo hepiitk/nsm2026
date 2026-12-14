@@ -1140,6 +1140,10 @@ th[aria-sort="ascending"] .sort-btn__up, th[aria-sort="descending"] .sort-btn__d
 .timetable > .slot--break[class*="slot--"] { background: var(--slot-bg); }   /* replaces the faded band above */
 .timetable > .slot--break .slot__title { font-style: italic; color: var(--ink); }
 .timetable > .slot--review .slot__title { font-weight: 500; }
+/* A bar over a letter in a talk title (T with a bar, as in "TT̄"): <span class="overbar">T</span>.
+   Drawn as a line rather than a combining accent, which some of the fonts place badly. */
+.overbar { text-decoration: overline; text-decoration-thickness: 0.06em; text-decoration-skip-ink: none; }
+
 /* The talk title under the speaker's name (from the organisers' list of talks) */
 .slot__talk { margin-top: 0.1rem; font-family: var(--font-ui); font-size: 0.9rem; line-height: 1.35; color: var(--ink-mid); }
 /* a small label before it, like "Talk title:" on the Speakers page (phones) */
