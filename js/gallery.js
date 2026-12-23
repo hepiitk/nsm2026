@@ -7,6 +7,11 @@
      gallery; Esc, × or a click beside the photo closes the viewer.
    • Without JavaScript the link simply opens the photo file.
    • Hidden photos (hidden attribute) are skipped.
+   • Full size: when a photo's link has data-full="…" (the original
+     camera file), the viewer shows a "Full size" link that opens that
+     file in a new tab, where it can be saved. The viewer itself shows
+     only the lighter copy in href, so browsing stays quick;
+     data-full-size="9.7 MB" (optional) is written next to the link.
 
    To add photos, edit gallery.html (search "PHOTOS"), or use the visual
    editor: Page → Add photos to the gallery. You do not need to edit
@@ -25,7 +30,10 @@
     d.innerHTML =
       '<div class="lightbox__bar">' +
         '<p class="lightbox__count" aria-live="polite"></p>' +
-        '<button type="button" class="lightbox__btn lightbox__close" aria-label="Close the photo viewer">×</button>' +
+        '<div class="lightbox__tools">' +
+          '<a class="lightbox__full" target="_blank" rel="noopener" hidden>Full size<span class="lightbox__full-size"></span> <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>' +
+          '<button type="button" class="lightbox__btn lightbox__close" aria-label="Close the photo viewer">×</button>' +
+        "</div>" +
       "</div>" +
       '<div class="lightbox__stage">' +
         '<button type="button" class="lightbox__btn lightbox__prev" aria-label="Previous photo"><span aria-hidden="true">←</span></button>' +
@@ -70,6 +78,10 @@
     img.src = it.href;
     img.alt = it.alt;
     viewer.querySelector(".lightbox__caption").textContent = it.caption;
+    var full = viewer.querySelector(".lightbox__full");
+    full.hidden = !it.full;
+    if (it.full) full.href = it.full; else full.removeAttribute("href");
+    full.querySelector(".lightbox__full-size").textContent = it.fullSize ? " · " + it.fullSize : "";
     viewer.querySelector(".lightbox__count").textContent = many ? (index + 1) + " / " + items.length : "";
     viewer.querySelector(".lightbox__prev").hidden = !many;
     viewer.querySelector(".lightbox__next").hidden = !many;
@@ -84,7 +96,8 @@
       .map(function (a) {
         var img = a.querySelector("img"), fig = a.closest("figure");
         var cap = fig ? fig.querySelector("figcaption") : null;
-        return { link: a, href: a.getAttribute("href"), alt: img ? img.getAttribute("alt") || "" : "", caption: cap ? cap.textContent.trim() : "" };
+        return { link: a, href: a.getAttribute("href"), full: a.getAttribute("data-full") || "", fullSize: a.getAttribute("data-full-size") || "",
+                 alt: img ? img.getAttribute("alt") || "" : "", caption: cap ? cap.textContent.trim() : "" };
       });
     var i = items.map(function (x) { return x.link; }).indexOf(link);
     opener = link;
